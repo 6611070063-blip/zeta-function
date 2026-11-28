@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zeta function - ฟังก์ชันซีตาของรีมัน</title>
+  <title>ฟังก์ชันซีตาของรีมัน | วิชาทฤษฎีจำนวน</title>
   <script>
     window.MathJax = {
       tex: {
@@ -15,15 +15,17 @@
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --sidebar-bg: #0f172a;
+      --sidebar-hover: #1e293b;
+      --sidebar-active: #2563eb;
+      --sidebar-text: #cbd5e1;
+      --bg: #f8fafc;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
-      --accent: #1d4ed8;
+      --accent: #2563eb;
       --accent-soft: #eff6ff;
-      --border: #cbd5e1;
-      --example-bg: #f8fafc;
-      --example-border: #3b82f6;
+      --border: #e2e8f0;
     }
     * {
       box-sizing: border-box;
@@ -35,549 +37,60 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.85;
-    }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 32px 20px 72px;
-    }
-    .nav-bar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 20px;
-      margin-bottom: 24px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 12px;
-      z-index: 100;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      min-height: 100vh;
     }
-    .nav-links {
+
+    /* แถบเมนูด้านข้าง */
+    .sidebar {
+      width: 290px;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      flex-shrink: 0;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      z-index: 200;
+      transition: transform 0.25s ease;
     }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 600;
+    .sidebar-brand {
+      padding: 22px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .nav-links a:hover {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    .slide-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 36px;
-      margin-bottom: 24px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
-      position: relative;
-    }
-    .slide-badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .cover-slide {
-      text-align: center;
-      padding: 56px 32px;
-      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-      border: 1px solid #bfdbfe;
-    }
-    .cover-slide h1 {
-      margin: 0 0 10px;
-      font-size: 2.4rem;
-      color: var(--accent);
-    }
-    .cover-slide .subtitle {
-      font-size: 1.45rem;
+    .sidebar-brand .course-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #60a5fa;
       font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 28px;
     }
-    .cover-slide .author {
-      font-size: 1.05rem;
-      color: var(--text);
-      line-height: 1.7;
-    }
-    .section-divider {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    .sidebar-brand .title {
+      font-size: 1.2rem;
+      font-weight: 700;
       color: #ffffff;
-      text-align: center;
-      padding: 44px 28px;
+      margin-top: 4px;
     }
-    .section-divider .slide-badge {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
+    .sidebar-brand .student-info {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-top: 6px;
+      line-height: 1.5;
     }
-    .section-divider h2 {
-      margin: 8px 0 6px;
-      font-size: 1.65rem;
-      color: #ffffff;
-      border: none;
-    }
-    .section-divider p {
+    .nav-list {
+      list-style: none;
       margin: 0;
-      font-size: 1.2rem;
-      opacity: 0.92;
+      padding: 12px 10px;
+      flex: 1;
     }
-    h2 {
-      margin-top: 0;
-      color: #0f172a;
-      font-size: 1.4rem;
-      border-bottom: 2px solid var(--accent-soft);
-      padding-bottom: 8px;
-    }
-    h3 {
-      margin-top: 0;
-      color: var(--accent);
-      font-size: 1.2rem;
-    }
-    .math-box {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      padding: 14px 18px;
-      border-radius: 8px;
-      margin: 16px 0;
-      overflow-x: auto;
-    }
-    .example-slide {
-      background: var(--example-bg);
-      border-left: 6px solid var(--example-border);
-    }
-    .example-header {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-    .step-label {
-      font-weight: 700;
-      color: #0f172a;
-      margin-top: 14px;
-      display: block;
-    }
-    .placeholder-box {
-      border: 2px dashed #60a5fa;
-      background: var(--accent-soft);
-      border-radius: 14px;
-      padding: 28px;
-      text-align: center;
-      color: #1e40af;
-    }
-    @media (max-width: 640px) {
-      .slide-card {
-        padding: 22px 18px;
-      }
-      .cover-slide h1 {
-        font-size: 1.85rem;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <!-- แถบเมนูนำทางหัวข้อ -->
-    <nav class="nav-bar">
-      <strong>สารบัญหัวข้อ</strong>
-      <div class="nav-links">
-        <a href="#cover">หน้าปก</a>
-        <a href="#sec-1-1">1.1 ฟังก์ชัน $\zeta(s)$ และอนุกรมดิริชเลต์</a>
-        <a href="#sec-1-2">1.2 อนุกรม Dirichlet ที่เกี่ยวข้อง</a>
-        <a href="#sec-problems">โจทย์ระดับมหาวิทยาลัย (5 ข้อ)</a>
-      </div>
-    </nav>
-
-    <!-- หน้า 1: หน้าปก -->
-    <section id="cover" class="slide-card cover-slide">
-      <div class="slide-badge">หน้าที่ 1</div>
-      <h1>Zeta function</h1>
-      <div class="subtitle">ฟังก์ชันซีตาของรีมัน</div>
-      <div class="author">
-        <strong>จัดทำโดย</strong><br />
-        นางสาวพิมพ์ชนก แก้วมา<br />
-        รหัสนักศึกษา 6611070063
-      </div>
-    </section>
-
-    <!-- หน้า 2: หัวข้อหลัก -->
-    <section id="sec-1-1" class="slide-card section-divider">
-      <div class="slide-badge">หน้าที่ 2</div>
-      <h2>THE FUNCTION $\zeta(s)$ AND THE DIRICHLET</h2>
-      <p>ฟังก์ชัน $\zeta(s)$ และอนุกรมดิริชเลต์</p>
-    </section>
-
-    <!-- หน้า 3: นิยาม 1.1 -->
-    <section class="slide-card">
-      <div class="slide-badge">หน้าที่ 3</div>
-      <h3>1.1. นิยามของ $\zeta(s)$</h3>
-      <p>
-        นิยามของ $\zeta(s)$ เกิดจาก “เอกลักษณ์” ที่แสดงผ่านสองสูตรหลัก
-      </p>
-      <p><strong>รูปแบบอนุกรม :</strong></p>
-      <div class="math-box">
-        $$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} , \qquad (1.1.1)$$
-      </div>
-      <p>เมื่อ $n$ วิ่งผ่านจำนวนเต็มทั้งหมด</p>
-      <p><strong>และ</strong></p>
-      <div class="math-box">
-        $$\zeta(s) = \prod_{p} \left(1 - \frac{1}{p^s}\right)^{-1} , \qquad (1.1.2)$$
-      </div>
-      <p>
-        เมื่อ $p$ วิ่งผ่านจำนวนเฉพาะทั้งหมด. สูตรใดสูตรหนึ่งนี้อาจจะใช้เป็นนิยามของ $\zeta(s)$ ก็ได้ ; โดยที่ $s$ เป็นตัวแปรเชิงซ้อน $s = \sigma + it$.
-      </p>
-    </section>
-
-    <!-- หน้า 4: การลู่เข้าของอนุกรมและผลคูณอนันต์ -->
-    <section class="slide-card">
-      <div class="slide-badge">หน้าที่ 4</div>
-      <p>
-        อนุกรมดิริชเลต์ (1.1.1) ลู่เข้าสำหรับ $\sigma > 1$ และลู่เข้าสม่ำเสมอในอาณาเขตจำกัดใดๆ ที่ $\sigma \ge 1 + \delta, \delta > 0$ ดังนั้นมันจึงนิยามฟังก์ชันวิเคราะห์ $\zeta(s)$ ซึ่งเป็นฟังก์ชันปกติ สำหรับ $\sigma > 1$
-      </p>
-      <p>
-        ผลคูณอนันต์นี้ยังลู่เข้าอย่างสมบูรณ์สำหรับ $\sigma > 1$ ด้วย ; เพราะว่า
-      </p>
-      <div class="math-box">
-        $$\sum_{p} \left|\frac{1}{p^s}\right| = \sum_{p} \frac{1}{p^\sigma}$$
-      </div>
-      <p>
-        ซึ่งนี่เป็นเพียงการเลือกบางพจน์มาจากอนุกรม $\sum n^{-\sigma}$ เท่านั้น. หากเราขยายพจน์ที่มี $p$ ในรูปของยกกำลังของ $p^{-s}$ เราจะได้
-      </p>
-      <div class="math-box">
-        $$\prod_{p} \left(1 + \frac{1}{p^s} + \frac{1}{p^{2s}} + \dots\right)$$
-      </div>
-    </section>
-
-    <!-- หน้า 5: การคูณในเชิงรูปแบบ -->
-    <section class="slide-card">
-      <div class="slide-badge">หน้าที่ 5</div>
-      <p>
-        เมื่อทำการคูณในเชิงรูปแบบ เราจะได้อนุกรม (1.1.1) เนื่องจากจำนวนเต็ม $n$ แต่ละตัวสามารถเขียนในรูปผลคูณของกำลังจำนวนเฉพาะ $p^m$ ได้เพียงรูปแบบเดียวเท่านั้น อัตลักษณ์ระหว่าง (1.1.1) และ (1.1.2) จึงเป็นสิ่งที่เทียบเท่าในเชิงวิเคราะห์ของ ทฤษฎีบทที่ว่า การเขียนจำนวนเต็มในรูปตัวประกอบเฉพาะนั้นมีเพียงแบบเดียว
-      </p>
-    </section>
-
-    <!-- หน้า 6–8: ตัวอย่างข้อที่ 1 -->
-    <section class="slide-card example-slide">
-      <div class="slide-badge">หน้าที่ 6 – 8</div>
-      <div class="example-header">ตัวอย่างข้อที่ 1</div>
-      <p>
-        <strong>โจทย์:</strong> จงพิจารณาอนุกรม $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ หากกำหนดให้ $s = 1 + it$ (โดยที่ $t \neq 0$) อนุกรมนี้จะลู่เข้าอย่างสมบูรณ์ (Absolutely Convergent) หรือไม่? พร้อมให้เหตุผลประกอบ
-      </p>
-      <span class="step-label">วิธีทำ</span>
-      <p>พิจารณาอนุกรมของค่าสัมบูรณ์</p>
-      <div class="math-box">
-        $$\sum_{n=1}^{\infty} |n^{-(1+it)}|$$
-      </div>
-      <p>จากสมบัติเลขยกกำลังเชิงซ้อน</p>
-      <div class="math-box">
-        $$|n^{-(1+it)}| = |n^{-1} \cdot n^{-it}| = \frac{1}{n} \cdot |e^{-it\ln n}|$$
-      </div>
-      <p>
-        เนื่องจาก $|e^{i\theta}| = 1$ สำหรับทุกค่า $\theta$ ที่เป็นจำนวนจริง จะได้ว่า $|n^{-(1+it)}| = \frac{1}{n}$
-      </p>
-      <p>อนุกรมที่ต้องพิจารณาคือ</p>
-      <div class="math-box">
-        $$\sum_{n=1}^{\infty} \frac{1}{n}$$
-      </div>
-      <p>ซึ่งเป็นอนุกรมฮาร์มอนิก (Harmonic Series)</p>
-      <p>
-        อนุกรมฮาร์มอนิกเป็นอนุกรมที่ลู่ออก (Divergent) ดังนั้นที่ $\sigma = 1$ อนุกรมซีตาจะไม่ลู่เข้าอย่างสมบูรณ์
-      </p>
-    </section>
-
-    <!-- หน้า 9–10: การพิสูจน์ผลคูณของออยเลอร์ -->
-    <section class="slide-card">
-      <div class="slide-badge">หน้าที่ 9 – 10</div>
-      <p>
-        การพิสูจน์อย่างเคร่งครัดสร้างได้โดยง่ายโดยเริ่มจากการพิจารณาจำนวนแฟกเตอร์ในค่าจำกัดก่อน เนื่องจากเราสามารถคูณอนุกรมที่ลู่เข้าอย่างสมบูรณ์จำนวนจำกัดเข้าด้วยกันได้ เราจึงได้ว่า
-      </p>
-      <div class="math-box">
-        $$\prod_{p \le P} \left(1 + \frac{1}{p^s} + \frac{1}{p^{2s}} + \dots\right) = 1 + \frac{1}{n_1^s} + \frac{1}{n_2^s} + \dots$$
-      </div>
-      <p>
-        โดยที่ $n_1, n_2, \dots$ คือจำนวนเต็มเหล่านั้นที่ไม่มีตัวประกอบเฉพาะตัวใดมีค่าเกิน $P$.
-      </p>
-      <p>
-        เนื่องจากจำนวนเต็มทั้งหมดจนถึง $P$ อยู่ในรูปแบบนี้ จึงตามมาว่า หาก $\zeta(s)$ ถูกนิยามโดย (1.1.1)
-      </p>
-      <div class="math-box">
-        $$\begin{aligned}
-        \left|\zeta(s) - \prod_{p \le P} \left(1 - \frac{1}{p^s}\right)^{-1}\right| &= \left|\zeta(s) - 1 - \frac{1}{n_1^s} - \frac{1}{n_2^s} - \dots\right| \\
-        &\le \frac{1}{(P+1)^\sigma} + \frac{1}{(P+2)^\sigma} + \dots
-        \end{aligned}$$
-      </div>
-      <p>
-        ค่านี้จะเข้าสู่ $0$ เมื่อ $P \to \infty$ หาก $\sigma > 1$; และจะได้ผลลัพธ์ตามสมการ (1.1.2)
-      </p>
-    </section>
-
-    <!-- หน้า 11–12: ผลคูณของออยเลอร์และการไม่มีรากสำหรับ \sigma > 1 -->
-    <section class="slide-card">
-      <div class="slide-badge">หน้าที่ 11 – 12</div>
-      <p>
-        อัตลักษณ์พื้นฐานนี้เป็นของออยเลอร์ และ (1.1.2) เป็นที่รู้จักในชื่อ <strong>ผลคูณของออยเลอร์ (Euler’s product)</strong> แต่ออยเลอร์พิจารณามันสำหรับค่าเฉพาะบางค่าของ $s$ เท่านั้น และเป็นรีมันน์ที่พิจารณา $\zeta(s)$ เป็นฟังก์ชันวิเคราะห์ของตัวแปรเชิงซ้อนเป็นคนแรก.
-      </p>
-      <p>
-        เนื่องจากผลคูณอนันต์ที่ลู่เข้าของแฟกเตอร์ที่ไม่เป็นศูนย์ย่อมไม่เท่ากับศูนย์ เราจึงสรุปได้ว่า $\zeta(s)$ ไม่มีราก (zeros) สำหรับ $\sigma > 1$ ซึ่งสามารถพิสูจน์ได้โดยตรงดังนี้ สำหรับ $\sigma > 1$
-      </p>
-      <div class="math-box">
-        $$\left(1 - \frac{1}{2^s}\right)\left(1 - \frac{1}{3^s}\right)\dots\left(1 - \frac{1}{p^s}\right)\zeta(s) = 1 + \frac{1}{m_1^s} + \frac{1}{m_2^s} + \dots$$
-      </div>
-      <p>
-        เมื่อ $m_1, m_2, \dots$ คือจำนวนเต็มที่ตัวประกอบเฉพาะทั้งหมดมีค่าเกิน $P$ ดังนั้น
-      </p>
-      <div class="math-box">
-        $$\left|\left(1 - \frac{1}{2^s}\right)\dots\left(1 - \frac{1}{P^s}\right)\zeta(s)\right| \ge 1 - \frac{1}{(P+1)^\sigma} - \frac{1}{(P+2)^\sigma} - \dots > 0$$
-      </div>
-      <p>
-        ถ้า $P$ มีค่ามากพอ ดังนั้น $\zeta(s) > 0$
-      </p>
-    </section>
-
-    <!-- หน้า 13–14: ความสัมพันธ์ระหว่าง \zeta(s) และ \pi(x) -->
-    <section class="slide-card">
-      <div class="slide-badge">หน้าที่ 13 – 14</div>
-      <p>
-        ในทฤษฎีจำนวนเฉพาะอยู่ที่ข้อเท็จจริงที่ว่ามันรวมสองนิพจน์เข้าด้วยกัน โดยที่นิพจน์หนึ่งมีจำนวนเฉพาะปรากฏอยู่อย่างชัดเจน ในขณะที่อีกนิพจน์หนึ่งไม่มี
-      </p>
-      <p>
-        เราสามารถเปลี่ยนรูป (1.1.2) ให้เป็นความสัมพันธ์ระหว่าง $\zeta(s)$ และ $\pi(x)$ ได้ โดยที่ถ้า $\sigma > 1$
-      </p>
-      <div class="math-box">
-        $$\begin{aligned}
-        \log\zeta(s) &= -\sum_{p} \log\left(1 - \frac{1}{p^s}\right) \\
-        &= -\sum_{n=2}^{\infty} \big(\pi(n) - \pi(n-1)\big)\log\left(1 - \frac{1}{n^s}\right) \\
-        &= -\sum_{n=2}^{\infty} \pi(n)\left[\log\left(1 - \frac{1}{n^s}\right) - \log\left(1 - \frac{1}{(n+1)^s}\right)\right] \\
-        &= \sum_{n=2}^{\infty} \pi(n)\int_{n}^{n+1} \frac{s}{x(x^s - 1)}\,dx = s\int_{2}^{\infty} \frac{\pi(x)}{x(x^s - 1)}\,dx \qquad (1.1.3)
-        \end{aligned}$$
-      </div>
-      <p>
-        การจัดเรียงพจน์ใหม่ของอนุกรมนี้สามารถทำได้ เนื่องจาก $\pi(n) \le n$ และ $\log(1 - n^{-s}) = O(n^{-\sigma})$
-      </p>
-    </section>
-
-    <!-- หน้า 15–16: ส่วนกลับของ \zeta(s) และฟังก์ชันเมอบิอุส -->
-    <section class="slide-card">
-      <div class="slide-badge">หน้าที่ 15 – 16</div>
-      <div class="math-box">
-        $$\frac{1}{\zeta(s)} = \prod_{p} \left(1 - \frac{1}{p^s}\right),$$
-      </div>
-      <p>และเมื่อดำเนินการคูณกระจายออกมา เราจะได้</p>
-      <div class="math-box">
-        $$\frac{1}{\zeta(s)} = \sum_{n=1}^{\infty} \frac{\mu(n)}{n^s} \quad (\sigma > 1), \qquad (1.1.4)$$
-      </div>
-      <p>
-        โดยที่ $\mu(1) = 1$, $\mu(n) = (-1)^k$ หาก $n$ เป็นผลคูณของจำนวนเฉพาะที่แตกต่างกัน $k$ ตัว และ $\mu(n) = 0$ หาก $n$ มีตัวประกอบใดๆ ที่ยกกำลังสูงกว่าหนึ่ง กระบวนการนี้สามารถพิสูจน์ให้เห็นจริงได้โดยง่ายเช่นเดียวกับกรณีของ $\zeta(s)$
-      </p>
-      <p>
-        ฟังก์ชัน $\mu(n)$ เป็นที่รู้จักในชื่อ <strong>ฟังก์ชันเมอบิอุส</strong> ซึ่งมีคุณสมบัติคือ
-      </p>
-      <div class="math-box">
-        $$\sum_{d|q} \mu(d) = \begin{cases} 1, & q = 1, \\ 0, & q > 1, \end{cases} \qquad (1.1.5)$$
-      </div>
-    </section>
-
-    <!-- หน้า 17–19: ตัวอย่างที่ 2 -->
-    <section class="slide-card example-slide">
-      <div class="slide-badge">หน้าที่ 17 – 19</div>
-      <div class="example-header">ตัวอย่างที่ 2</div>
-      <p>
-        <strong>โจทย์:</strong> จงพิสูจน์ว่า สำหรับทุกค่าของ $s$ ที่ $\sigma > 1$ เอกลักษณ์ต่อไปนี้เป็นจริง:
-      </p>
-      <div class="math-box">
-        $$\frac{1}{\zeta(s)} = \sum_{n=1}^{\infty} \frac{\mu(n)}{n^s}$$
-      </div>
-      <span class="step-label">วิธีทำ</span>
-      <p>จากนิยาม Euler Product: เราทราบว่า</p>
-      <div class="math-box">
-        $$\zeta(s) = \prod_{p} (1 - p^{-s})^{-1}$$
-      </div>
-      <p>ดังนั้น</p>
-      <div class="math-box">
-        $$\frac{1}{\zeta(s)} = \prod_{p} (1 - p^{-s})$$
-      </div>
-      <p>
-        เมื่อเราคูณกระจายเทอม $(1 - p_1^{-s})(1 - p_2^{-s})(1 - p_3^{-s})\dots$ ออกมา ผลลัพธ์ที่ได้จะเป็นอนุกรมในรูป $\sum \frac{a_n}{n^s}$
-      </p>
-      <p>
-        ถ้า $n$ เป็นจำนวนที่มีตัวประกอบเฉพาะซ้ำกัน ค่า $a_n$ จะเป็น $0$ เพราะในวงเล็บมีแค่ $p^{-s}$ กำลังหนึ่งเท่านั้น
-      </p>
-      <p>
-        ถ้า $n$ เป็นผลคูณของจำนวนเฉพาะ $k$ ตัวที่ต่างกัน ค่า $a_n$ จะมาจาก $(-p_{i_1}^{-s})(-p_{i_2}^{-s})\dots(-p_{i_k}^{-s})$ ซึ่งเท่ากับ $(-1)^k$
-      </p>
-      <p>ค่า $a_n$ ที่ได้ตรงกับนิยามของฟังก์ชันเมอบิอุส $\mu(n)$ พอดี</p>
-      <p>ดังนั้น:</p>
-      <div class="math-box">
-        $$\frac{1}{\zeta(s)} = \sum_{n=1}^{\infty} \frac{\mu(n)}{n^s} \quad \text{ตามต้องการ}$$
-      </div>
-    </section>
-
-    <!-- หน้า 20–23: ตัวอย่างที่ 3 -->
-    <section class="slide-card example-slide">
-      <div class="slide-badge">หน้าที่ 20 – 23</div>
-      <div class="example-header">ตัวอย่างที่ 3</div>
-      <p>
-        จงตรวจสอบความสอดคล้องของพฤติกรรมฟังก์ชันเมอบิอุสตามสมการ (1.1.5) โดยการคำนวณค่าของผลรวม $\sum_{d|q} \mu(d)$ ในกรณีที่กำหนดให้ $q = 10$
-      </p>
-      <span class="step-label">วิธีทำ</span>
-      <p>
-        จากค่า $q = 10$ จะได้เซตของตัวหารบวก $d$ ทั้งหมดคือ $\{1, 2, 5, 10\}$<br />
-        หาค่า $\mu(d)$ ของแต่ละตัวหาร
-      </p>
-      <div class="math-box">
-        $$\begin{aligned}
-        \mu(1) &= 1 \\
-        \mu(2) &= -1 \quad (\text{เนื่องจาก } 2 \text{ เป็นจำนวนเฉพาะ}) \\
-        \mu(5) &= -1 \quad (\text{เนื่องจาก } 5 \text{ เป็นจำนวนเฉพาะ}) \\
-        \mu(10) &= 1 \quad (\text{เนื่องจาก } 10 = 2 \times 5 \text{ ซึ่งเป็นผลคูณของจำนวนเฉพาะที่แตกต่างกัน } 2 \text{ ตัว})
-        \end{aligned}$$
-      </div>
-      <p>แทนค่าที่ได้ลงในผลรวมดิริชเลต์:</p>
-      <div class="math-box">
-        $$\begin{aligned}
-        \sum_{d|10} \mu(d) &= \mu(1) + \mu(2) + \mu(5) + \mu(10) \\
-        &= 1 + (-1) + (-1) + 1 = 0
-        \end{aligned}$$
-      </div>
-      <p>
-        เนื่องจาก $q = 10$ ซึ่งมีค่ามากกว่า $1$ ผลรวมที่คำนวณได้มีค่าเป็น $0$ จึงสอดคล้องตามเงื่อนไขของสมการ (1.1.5) ที่ระบุว่าผลรวมต้องเป็น $0$ เมื่อ $q > 1$ (Q.E.D.)
-      </p>
-    </section>
-
-    <!-- หน้า 24–28: สูตรการผกผันของเมอบิอุส -->
-    <section class="slide-card">
-      <div class="slide-badge">หน้าที่ 24 – 28</div>
-      <p>
-        เมื่อ $d|q$ หมายถึง $d$ เป็นตัวหารของ $q$ ซึ่งสมบัตินี้ได้มาจากอัตลักษณ์ต่อไปนี้
-      </p>
-      <div class="math-box">
-        $$1 = \left(\sum_{m=1}^{\infty} \frac{1}{m^s}\right)\left(\sum_{n=1}^{\infty} \frac{\mu(n)}{n^s}\right) = \sum_{q=1}^{\infty} \frac{1}{q^s} \sum_{d|q} \mu(d)$$
-      </div>
-      <p>นอกจากนี้ยังให้ <strong>สูตรการผกผันของเมอบิอุส</strong> ได้</p>
-      <div class="math-box">
-        $$g(q) = \sum_{d|q} f(d), \qquad (1.1.6)$$
-        $$f(q) = \sum_{d|q} \mu\left(\frac{q}{d}\right) g(d), \qquad (1.1.7)$$
-      </div>
-      <p>
-        ซึ่งเชื่อมโยงสองฟังก์ชัน $f(n), g(n)$ ที่นิยามสำหรับจำนวนเต็ม $n$ หากกำหนดฟังก์ชัน $f$ มาให้ และ $g$ ถูกนิยามด้วยสมการ (1.1.6) แล้วนั้น ด้านขวาของสมการ (1.1.7) จะเป็นดังนี้
-      </p>
-      <div class="math-box">
-        $$\sum_{d|q} \mu\left(\frac{q}{d}\right) \sum_{r|d} f(r)$$
-      </div>
-      <p>
-        สัมประสิทธิ์ของ $f(q)$ คือ $\mu(1) = 1$ และหาก $r < q$ จะได้ว่า $d = kr$ โดยที่ $k$ หาร $q/r$ ลงตัว ดังนั้นสัมประสิทธิ์ของ $f(r)$ จึงคือ
-      </p>
-      <div class="math-box">
-        $$\sum_{k \mid q/r} \mu\left(\frac{q}{kr}\right) = \sum_{k' \mid q/r} \mu(k') = 0$$
-      </div>
-      <p>
-        ตามสมการ (1.1.5) สิ่งนี้จึงพิสูจน์สมการ (1.1.7) ในทางกลับกัน หากกำหนด $g$ มาให้ และ $f$ ถูกนิยามด้วยสมการ (1.1.7) แล้ว ด้านขวาของสมการ (1.1.6) จะคือ
-      </p>
-      <div class="math-box">
-        $$\sum_{d|q} \sum_{r|d} \mu\left(\frac{d}{r}\right) g(r)$$
-      </div>
-      <p>และนี่ก็คือ $g(q)$ โดยใช้วิธีการอธิบายในทำนองเดียวกัน</p>
-      <p>
-        สูตรนี้ยังอาจสามารถถูกอนุมานขึ้นมาในเชิงรูปแบบได้จากความสัมพันธ์ที่เทียบเท่ากันอย่างชัดเจน ดังนี้
-      </p>
-      <div class="math-box">
-        $$F(s)\zeta(s) = \sum_{n=1}^{\infty} \frac{g(n)}{n^s}, \quad F(s) = \frac{1}{\zeta(s)} \sum_{n=1}^{\infty} \frac{g(n)}{n^s}$$
-      </div>
-      <p>โดยที่ $F(s) = \sum_{n=1}^{\infty} \frac{f(n)}{n^s}$</p>
-    </section>
-
-    <!-- หน้า 29–31: อนุพันธ์ลอการิทึมและฟังก์ชันฟอน มังโกลด์ -->
-    <section class="slide-card">
-      <div class="slide-badge">หน้าที่ 29 – 31</div>
-      <p>เมื่อหาลอการิทึมและหาอนุพันธ์จากสมการ (1.1.2) สำหรับค่า $\sigma > 1$ จะได้:</p>
-      <div class="math-box">
-        $$\begin{aligned}
-        \frac{\zeta'(s)}{\zeta(s)} &= -\sum_{p} \frac{\log p}{p^s} \left(1 - \frac{1}{p^s}\right)^{-1} \\
-        &= -\sum_{p} \log p \sum_{m=1}^{\infty} \frac{1}{p^{ms}} \\
-        &= -\sum_{n=2}^{\infty} \frac{\Lambda(n)}{n^s} \qquad (1.1.8)
-        \end{aligned}$$
-      </div>
-      <p>
-        โดยที่ $\Lambda(n) = \log p$ หาก $n$ คือ $p$ หรือ $n$ คือเลขยกกำลังของ $p$ และในกรณีอื่น $\Lambda(n) = 0$
-      </p>
-      <p>เมื่อทำการอินทิเกรตจะได้:</p>
-      <div class="math-box">
-        $$\log\zeta(s) = \sum_{n=2}^{\infty} \frac{\Lambda_1(n)}{n^s} \quad (\sigma > 1) \qquad (1.1.9)$$
-      </div>
-      <p>
-        โดยที่ $\Lambda_1(n) = \Lambda(n)/\log n$ และค่าของ $\log\zeta(s)$ คือค่าที่เข้าใกล้ $0$ เมื่อ $\sigma \to \infty$ สำหรับค่า $t$ ใดๆ ที่คงที่
-      </p>
-    </section>
-
-    <!-- หน้า 32–33: หัวข้อ 1.2 -->
-    <section id="sec-1-2" class="slide-card section-divider">
-      <div class="slide-badge">หน้าที่ 32</div>
-      <h2>1.2 อนุกรม Dirichlet ต่างๆ ที่เกี่ยวข้องกับ $\zeta(s)$</h2>
-    </section>
-
-    <section class="slide-card">
-      <div class="slide-badge">หน้าที่ 33</div>
-      <p>ในประการแรก:</p>
-      <div class="math-box">
-        $$\zeta^2(s) = \sum_{n=1}^{\infty} \frac{d(n)}{n^s} \quad (\sigma > 1) \qquad (1.2.1)$$
-      </div>
-      <p>โดยที่ $d(n)$ แทนจำนวนตัวหารของ $n$ (รวม $1$ และตัวมันเอง)</p>
-    </section>
-
-    <!-- หน้า 34–37: ตัวอย่างที่ 4 -->
-    <section class="slide-card example-slide">
-      <div class="slide-badge">หน้าที่ 34 – 37</div>
-      <div class="example-header">ตัวอย่างที่ 4</div>
-      <p>
-        <strong>โจทย์:</strong> จงแสดงวิธีทำเพื่อพิสูจน์ว่า $\sum_{n=1}^{\infty} \frac{d(n)}{n^s} = \zeta^2(s)$ โดยที่ $d(n)$ คือจำนวนตัวหารของ $n$
-      </p>
-      <span class="step-label">วิธีทำ</span>
-      <p>เขียน $\zeta^2(s)$ ในรูปผลคูณอนุกรม:</p>
-      <div class="math-box">
-        $$\zeta(s) \cdot \zeta(s) = \left(\sum_{a=1}^{\infty} \frac{1}{a^s}\right)\left(\sum_{b=1}^{\infty} \frac{1}{b^s}\right)$$
-      </div>
-      <p>
-        ผลคูณของสองอนุกรม $\sum \frac{f(n)}{n^s} \cdot \sum \frac{g(n)}{n^s}$ คือ $\sum \frac{h(n)}{n^s}$ โดยที่ $h(n) = \sum_{d|n} f(d)g(n/d)$
-      </p>
-      <p>
-        แทนค่า $f(n) = 1$ และ $g(n) = 1$: จะได้สัมประสิทธิ์ตัวที่ $n$ คือ $h(n) = \sum_{d|n} (1)(1)$
-      </p>
-      <p>
-        ผลรวม $\sum_{d|n} 1$ คือการนับจำนวนตัวหารทั้งหมดของ $n$ ซึ่งก็คือฟังก์ชัน $d(n)$ นั่นเอง
-      </p>
-      <p>ดังนั้น</p>
-      <div class="math-box">
-        $$\sum_{n=1}^{\infty} \frac{d(n)}{n^s} = \zeta^2(s)$$
-      </div>
-    </section>
-
-    <!-- ส่วนรองรับโจทย์ระดับมหาวิทยาลัย 5 ข้อ -->
-    <section id="sec-problems" class="slide-card">
-      <h2>โจทย์ระดับมหาวิทยาลัย (5 ข้อ จากลิงก์ YouTube)</h2>
-      <div class="placeholder-box">
-        <strong>พื้นที่รอใส่โจทย์ระดับมหาวิทยาลัย 5 ข้อ</strong><br />
-        เมื่อคัดเลือกโจทย์จากช่อง YouTube ครบแล้ว สามารถนำมาเติมต่อในส่วนนี้ได้ทันทีค่ะ
-      </div>
-    </section>
-  </div>
-</body>
-</html>
-```[cite: 10]
-
-จัดวางโค้ดนี้ลงในไฟล์ `index.html` บน GitHub และกด Commit เสร็จแล้ว ลองเปิดรีเฟรชหน้าเว็บ `[https://zeta-function-akjh.netlify.app](https://zeta-function-akjh.netlify.app)` เช็กความเรียบร้อยดูนะคะ ถ้าพร้อมคัดโจทย์ 5 ข้อจากลิงก์ YouTube ต่อเมื่อไหร่ส่งมาได้เลยค่ะ!
+    .nav-item button {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--sidebar-text);
+      text-align: left;
+      padding: 10px 14px;
+      border-radius:
