@@ -192,7 +192,7 @@
       display: flex;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       border-bottom: 2px solid var(--accent-soft);
       padding-bottom: 10px;
     }
@@ -209,7 +209,6 @@
     .topic-sub {
       color: var(--muted);
       font-size: 0.98rem;
-      margin-top: -10px;
       margin-bottom: 18px;
     }
 
@@ -247,10 +246,10 @@
       border-left: 5px solid var(--accent);
       border-radius: 12px;
       padding: 22px 24px;
-      margin: 20px 0;
+      margin: 22px 0;
     }
     .example-title {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 10px;
@@ -258,16 +257,15 @@
     .step-label {
       font-weight: 700;
       color: #0f172a;
-      margin-top: 12px;
+      margin-top: 14px;
       display: block;
     }
-    .placeholder-box {
-      border: 2px dashed #60a5fa;
-      background: var(--accent-soft);
-      border-radius: 14px;
-      padding: 28px;
-      text-align: center;
-      color: #1e40af;
+    .step-list {
+      margin: 8px 0 0 20px;
+      padding: 0;
+    }
+    .step-list li {
+      margin-bottom: 10px;
     }
 
     /* ปุ่มเปลี่ยนหน้าด้านล่าง */
@@ -338,7 +336,7 @@
       <li class="nav-item"><button type="button" data-page="3"><span class="nav-num">04</span> ตัวอย่างที่ 2 และตัวอย่างที่ 3</button></li>
       <li class="nav-item"><button type="button" data-page="4"><span class="nav-num">05</span> สูตรผกผันเมอบิอุสและ $\Lambda(n)$</button></li>
       <li class="nav-item"><button type="button" data-page="5"><span class="nav-num">06</span> อนุกรม Dirichlet ที่เกี่ยวข้องและ $\zeta^2(s)$</button></li>
-      <li class="nav-item"><button type="button" data-page="6"><span class="nav-num">07</span> โจทย์ระดับมหาวิทยาลัย (5 ข้อ)</button></li>
+      <li class="nav-item"><button type="button" data-page="6"><span class="nav-num">07</span> แบบฝึกหัดและการพิสูจน์ขั้นสูง</button></li>
     </ul>
   </aside>
 
@@ -668,16 +666,237 @@
         </div>
       </div>
 
-      <!-- หน้า 7: โจทย์ระดับมหาวิทยาลัย (5 ข้อ) -->
+      <!-- หน้า 7: แบบฝึกหัดและการพิสูจน์ขั้นสูงเกี่ยวกับฟังก์ชันซีตาของรีมัน -->
       <div class="page-view" id="page-6">
         <div class="card">
           <div class="topic-header">
             <span class="topic-code">07</span>
-            <h3 class="topic-heading">โจทย์ระดับมหาวิทยาลัย (5 ข้อ จากลิงก์ YouTube)</h3>
+            <h3 class="topic-heading">แบบฝึกหัดและการพิสูจน์ขั้นสูงเกี่ยวกับฟังก์ชันซีตาของรีมัน</h3>
           </div>
-          <div class="placeholder-box">
-            <strong>พื้นที่รอใส่โจทย์ระดับมหาวิทยาลัย 5 ข้อ</strong><br />
-            พร้อมนำโจทย์และวิธีทำจากลิงก์ YouTube มาเติมลงในหน้านี้ได้เลยค่ะ
+          <div class="topic-sub">
+            รวมโจทย์และบทพิสูจน์ที่เชื่อมโยงกับอนุกรมดิริชเลต์ ผลคูณของออยเลอร์ ฟังก์ชันเมอบิอุส และเอกลักษณ์ของฟังก์ชันตัวหารที่เกี่ยวข้องกับ $\zeta(s)$
+          </div>
+
+          <!-- ข้อที่ 1 -->
+          <div class="example-box">
+            <div class="example-title">ข้อที่ 1: การพิสูจน์สูตรผลคูณของออยเลอร์และการลู่ออกของผลรวมส่วนกลับของจำนวนเฉพาะ</div>
+            <p>
+              <strong>โจทย์:</strong> ให้ $s = \sigma + it$ โดยที่ $\sigma > 1$ จงแสดงความเชื่อมโยงระหว่างอนุกรมดิริชเลต์ $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ และผลคูณของออยเลอร์ $\prod_{p} \left(1 - \frac{1}{p^s}\right)^{-1}$ พร้อมใช้ผลลัพธ์นี้แสดงว่าผลรวมของส่วนกลับของจำนวนเฉพาะทั้งหมด $\sum_{p} \frac{1}{p}$ ลู่ออก (Diverges)
+            </p>
+            <span class="step-label">วิธีทำอย่างละเอียด</span>
+            <ol class="step-list">
+              <li>
+                <strong>การขยายพจน์และกรองพหุคูณของจำนวนเฉพาะ:</strong>
+                สำหรับ $\sigma > 1$ อนุกรม $\zeta(s) = 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots$ ลู่เข้าอย่างสมบูรณ์ คูณ $\zeta(s)$ ด้วย $\frac{1}{2^s}$ แล้วนำมาลบออกจาก $\zeta(s)$:
+                <div class="math-box">
+                  $$\left(1 - \frac{1}{2^s}\right)\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} - \sum_{k=1}^{\infty} \frac{1}{(2k)^s}$$
+                </div>
+                พจน์ที่มีตัวส่วนเป็นพหุคูณของ $2$ ทั้งหมดจะหักล้างกัน เหลือเฉพาะพจน์ที่ $2$ ไม่หาร $n$ ลงตัว
+              </li>
+              <li>
+                <strong>การทำซ้ำกับจำนวนเฉพาะทุกตัว ($p_1, p_2, \dots, p_k$):</strong>
+                เมื่อทำเช่นเดียวกันกับจำนวนเฉพาะถัดไป $p_2, p_3, \dots, p_k$ จะได้:
+                <div class="math-box">
+                  $$\left(1 - \frac{1}{2^s}\right)\left(1 - \frac{1}{3^s}\right)\cdots\left(1 - \frac{1}{p_k^s}\right)\zeta(s) = 1 + \sum_{m} \frac{1}{m^s}$$
+                </div>
+                โดยที่ผลบวกทางขวามือรวมเฉพาะจำนวนเต็ม $m > 1$ ที่ไม่มีตัวประกอบเฉพาะใดอยู่ในเซต $\{2, 3, \dots, p_k\}$ เลย ตามทฤษฎีบทมูลฐานของเลขคณิต จำนวนเต็ม $m > 1$ เหล่านี้จึงมีตัวประกอบเฉพาะอย่างน้อยหนึ่งตัวที่มากกว่า $p_k$ ทำให้ $m > p_k$ เสมอ
+              </li>
+              <li>
+                <strong>การเทคลิมิต $p_k \to \infty$:</strong>
+                เมื่อ $p_k \to \infty$ และ $\sigma > 1$ จะได้ว่า $\left|\sum_{m} \frac{1}{m^s}\right| \le \sum_{n=p_k+1}^{\infty} \frac{1}{n^\sigma} \to 0$ จึงได้ว่า:
+                <div class="math-box">
+                  $$\lim_{p_k \to \infty} \prod_{p \le p_k} \left(1 - \frac{1}{p^s}\right)\zeta(s) = 1 \implies \zeta(s) = \prod_{p} \left(1 - \frac{1}{p^s}\right)^{-1} \quad (\sigma > 1)$$
+                </div>
+              </li>
+              <li>
+                <strong>การแสดงว่า $\sum_{p} \frac{1}{p}$ ลู่ออก:</strong>
+                พิจารณาจำนวนจริง $s > 1$ แล้วเทคลอการิทึมธรรมชาติทั้งสองข้างของ $\zeta(s) = \prod_{p} (1 - p^{-s})^{-1}$:
+                <div class="math-box">
+                  $$\ln \zeta(s) = -\sum_{p} \ln(1 - p^{-s}) = \sum_{p} \left(\frac{1}{p^s} + \frac{1}{2p^{2s}} + \frac{1}{3p^{3s}} + \cdots\right)$$
+                </div>
+                โดยใช้การกระจายอนุกรม $\ln(1 - x) = -\sum_{j=1}^{\infty} \frac{x^j}{j}$ สำหรับ $|x| < 1$ ผลรวมของพจน์ทั้งหมดตั้งแต่กำลังสองขึ้นไปถูกขอบเขตจำกัดได้เมื่อ $s \to 1^+$ ในขณะที่ $\lim_{s \to 1^+} \zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n} = \infty$ ทำให้ $\ln \zeta(s) \to \infty$ ดังนั้นผลรวมของส่วนกลับของจำนวนเฉพาะ $\sum_{p} \frac{1}{p}$ จึงลู่ออกไปสู่อินฟินิตี
+              </li>
+            </ol>
+          </div>
+
+          <!-- ข้อที่ 2 -->
+          <div class="example-box">
+            <div class="example-title">ข้อที่ 2: การเชื่อมโยงฟังก์ชัน Dirichlet Eta $\eta(s)$ กับฟังก์ชันซีตา $\zeta(s)$ และการหาค่า $\eta(2)$</div>
+            <p>
+              <strong>โจทย์:</strong> กำหนดฟังก์ชัน Dirichlet Eta สำหรับ $\operatorname{Re}(s) > 0$ โดย $\eta(s) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^s}$ จงพิสูจน์ว่าสำหรับ $\operatorname{Re}(s) > 1$ จะได้เอกลักษณ์ $\eta(s) = \left(1 - 2^{1-s}\right)\zeta(s)$ และใช้ผลลัพธ์นี้หาค่าของ $\eta(2) = 1 - \frac{1}{4} + \frac{1}{9} - \frac{1}{16} + \cdots$ เมื่อกำหนดให้ $\zeta(2) = \frac{\pi^2}{6}$
+            </p>
+            <span class="step-label">วิธีทำอย่างละเอียด</span>
+            <ol class="step-list">
+              <li>
+                <strong>การกระจายพจน์และเปรียบเทียบ $\zeta(s)$ กับ $\eta(s)$:</strong>
+                สำหรับ $\operatorname{Re}(s) > 1$ ทั้ง $\zeta(s)$ และ $\eta(s)$ ลู่เข้าอย่างสมบูรณ์:
+                <div class="math-box">
+                  $$\begin{aligned}
+                  \zeta(s) &= \frac{1}{1^s} + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \frac{1}{5^s} + \frac{1}{6^s} + \cdots \\
+                  \eta(s) &= \frac{1}{1^s} - \frac{1}{2^s} + \frac{1}{3^s} - \frac{1}{4^s} + \frac{1}{5^s} - \frac{1}{6^s} + \cdots
+                  \end{aligned}$$
+                </div>
+              </li>
+              <li>
+                <strong>การหาผลต่าง $\zeta(s) - \eta(s)$:</strong>
+                นำสมการของ $\eta(s)$ ลบออกจาก $\zeta(s)$ พจน์ที่เป็นเลขคี่ทั้งหมดจะหักล้างกันหมด เหลือเฉพาะพจน์ที่เป็นเลขคู่:
+                <div class="math-box">
+                  $$\zeta(s) - \eta(s) = 2\left(\frac{1}{2^s} + \frac{1}{4^s} + \frac{1}{6^s} + \cdots\right) = 2 \sum_{k=1}^{\infty} \frac{1}{(2k)^s}$$
+                </div>
+              </li>
+              <li>
+                <strong>การดึงตัวร่วมและจัดรูป:</strong>
+                เนื่องจาก $(2k)^s = 2^s k^s$ จึงได้ว่า:
+                <div class="math-box">
+                  $$\zeta(s) - \eta(s) = \frac{2}{2^s} \sum_{k=1}^{\infty} \frac{1}{k^s} = 2^{1-s}\zeta(s) \implies \eta(s) = \left(1 - 2^{1-s}\right)\zeta(s)$$
+                </div>
+              </li>
+              <li>
+                <strong>การคำนวณค่า $\eta(2)$:</strong>
+                แทนค่า $s = 2$ และ $\zeta(2) = \frac{\pi^2}{6}$ ลงในเอกลักษณ์ที่ได้:
+                <div class="math-box">
+                  $$\eta(2) = \left(1 - 2^{1-2}\right)\zeta(2) = \left(1 - \frac{1}{2}\right)\cdot \frac{\pi^2}{6} = \frac{1}{2} \cdot \frac{\pi^2}{6} = \frac{\pi^2}{12}$$
+                </div>
+                ดังนั้น $1 - \frac{1}{4} + \frac{1}{9} - \frac{1}{16} + \cdots = \frac{\pi^2}{12}$
+              </li>
+            </ol>
+          </div>
+
+          <!-- ข้อที่ 3 -->
+          <div class="example-box">
+            <div class="example-title">ข้อที่ 3: การพิสูจน์สูตรผกผันของเมอบิอุส (Möbius Inversion Formula)</div>
+            <p>
+              <strong>โจทย์:</strong> ให้ $f, g : \mathbb{N} \to \mathbb{C}$ เป็นฟังก์ชันเลขคณิต และ $\mu(n)$ คือฟังก์ชันเมอบิอุส จงพิสูจน์ว่าหาก $g(n) = \sum_{d \mid n} f(d)$ สำหรับทุกจำนวนเต็มบวก $n$ แล้วจะได้ว่า $f(n) = \sum_{d \mid n} \mu\left(\frac{n}{d}\right) g(d)$
+            </p>
+            <span class="step-label">วิธีทำอย่างละเอียด</span>
+            <ol class="step-list">
+              <li>
+                <strong>สมบัติพื้นฐานของผลรวมฟังก์ชันเมอบิอุส:</strong>
+                จากสมการ (1.1.5) ทราบว่า $\sum_{k \mid m} \mu(k) = 1$ เมื่อ $m = 1$ และเป็น $0$ เมื่อ $m > 1$ (เมื่อเขียน $m = p_1^{a_1} p_2^{a_2} \cdots p_r^{a_r}$ จะได้ $\prod_{i=1}^{r} \big(\mu(1) + \mu(p_i) + \mu(p_i^2) + \cdots + \mu(p_i^{a_i})\big) = \prod_{i=1}^{r} (1 - 1 + 0 + \cdots + 0)$)
+              </li>
+              <li>
+                <strong>การแทนค่า $g(d)$ ลงในนิพจน์ที่ต้องการพิสูจน์:</strong>
+                พิจารณาทางขวามือของสูตรผกผัน:
+                <div class="math-box">
+                  $$S = \sum_{d \mid n} \mu\left(\frac{n}{d}\right) g(d) = \sum_{d \mid n} \mu\left(\frac{n}{d}\right) \sum_{c \mid d} f(c)$$
+                </div>
+              </li>
+              <li>
+                <strong>การสลับลำดับการบวก (เปลี่ยนดัชนีผลรวม):</strong>
+                เงื่อนไข $c \mid d$ และ $d \mid n$ สมมูลกับการที่ $c \mid n$ และเขียน $d = c \cdot k$ โดยที่ $k \mid \frac{n}{c}$ เมื่อจัดกลุ่มใหม่โดยให้ผลรวมชั้นนอกเป็น $c \mid n$ จะได้:
+                <div class="math-box">
+                  $$S = \sum_{c \mid n} f(c) \sum_{k \mid (n/c)} \mu\left(\frac{n/c}{k}\right) = \sum_{c \mid n} f(c) \sum_{t \mid (n/c)} \mu(t)$$
+                </div>
+              </li>
+              <li>
+                <strong>การสรุปผล:</strong>
+                จากสมบัติในข้อ 1 ผลรวมชั้นในมีค่าเป็น $1$ เฉพาะเมื่อ $\frac{n}{c} = 1$ (นั่นคือ $c = n$) และเป็น $0$ สำหรับทุก $c \mid n$ ที่ $c < n$ จึงเหลือเพียงพจน์เดียว:
+                <div class="math-box">
+                  $$S = f(n) \cdot 1 = f(n)$$
+                </div>
+                จึงพิสูจน์ได้ว่า $f(n) = \sum_{d \mid n} \mu\left(\frac{n}{d}\right) g(d)$ ตามต้องการ
+              </li>
+            </ol>
+          </div>
+
+          <!-- ข้อที่ 4 -->
+          <div class="example-box">
+            <div class="example-title">ข้อที่ 4: การหาค่าอนุพันธ์ของฟังก์ชัน Dirichlet Eta ที่ $s = 1$ ($\eta'(1)$)</div>
+            <p>
+              <strong>โจทย์:</strong> สำหรับ $\operatorname{Re}(s) > 0$ ฟังก์ชัน $\eta(s) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^s}$ มีอนุพันธ์คือ $\eta'(s) = -\sum_{n=1}^{\infty} \frac{(-1)^{n-1} \ln n}{n^s}$ จงแสดงวิธีคำนวณค่าของ $\eta'(1) = -\sum_{n=1}^{\infty} \frac{(-1)^{n-1} \ln n}{n}$ ในรูปของค่าคงตัวออยเลอร์–แมสเคโรนี $\gamma = \lim_{N \to \infty} \left(H_N - \ln N\right)$ (เมื่อ $H_N = \sum_{m=1}^{N} \frac{1}{m}$) และ $\ln 2$
+            </p>
+            <span class="step-label">วิธีทำอย่างละเอียด</span>
+            <ol class="step-list">
+              <li>
+                <strong>การนิยามลำดับช่วย $F(N)$ และพิจารณาการลู่เข้า:</strong>
+                กำหนดลำดับสำหรับจำนวนเต็มบวก $N$:
+                <div class="math-box">
+                  $$F(N) = \sum_{m=1}^{N} \frac{\ln m}{m} - \frac{1}{2}(\ln N)^2$$
+                </div>
+                เนื่องจาก $\int_{1}^{N} \frac{\ln x}{x}\,dx = \int_{0}^{\ln N} u\,du = \frac{1}{2}(\ln N)^2$ โดยการทดสอบโดยปริพันธ์ของโคชี ลำดับ $F(N)$ จึงลู่เข้าสู่ค่าคงตัวจำกัด $L \in \mathbb{R}$ เมื่อ $N \to \infty$ ดังนั้น:
+                <div class="math-box">
+                  $$\lim_{N \to \infty} \big(F(2N) - F(N)\big) = L - L = 0$$
+                </div>
+              </li>
+              <li>
+                <strong>การจัดรูป $F(N)$ ด้วยสมบัติลอการิทึม:</strong>
+                ใช้ $\ln m = \ln(2m) - \ln 2$ จะได้ว่า:
+                <div class="math-box">
+                  $$F(N) = 2 \sum_{m=1}^{N} \frac{\ln(2m)}{2m} - (\ln 2) H_N - \frac{1}{2}(\ln N)^2$$
+                </div>
+              </li>
+              <li>
+                <strong>การคำนวณผลต่าง $F(2N) - F(N)$:</strong>
+                กระจาย $\frac{1}{2}\big(\ln(2N)\big)^2 = \frac{1}{2}(\ln N)^2 + (\ln 2)(\ln N) + \frac{1}{2}(\ln 2)^2$ แล้วนำ $F(N)$ มาลบออก พจน์ $\frac{1}{2}(\ln N)^2$ จะหักล้างกัน:
+                <div class="math-box">
+                  $$F(2N) - F(N) = \left(\sum_{j=1}^{2N} \frac{\ln j}{j} - 2 \sum_{m=1}^{N} \frac{\ln(2m)}{2m}\right) + (\ln 2)(H_N - \ln N) - \frac{1}{2}(\ln 2)^2$$
+                </div>
+                การลบผลบวกพจน์ทั้งหมดตั้งแต่ $1$ ถึง $2N$ ด้วยสองเท่าของพจน์เลขคู่ จะเหลือเป็นอนุกรมสลับ $\sum_{j=1}^{2N} \frac{(-1)^{j-1}\ln j}{j}$
+              </li>
+              <li>
+                <strong>การเทคลิมิต $N \to \infty$ เพื่อหา $\eta'(1)$:</strong>
+                เมื่อให้ $N \to \infty$ จะได้ $\sum_{j=1}^{2N} \frac{(-1)^{j-1}\ln j}{j} \to -\eta'(1)$ และ $H_N - \ln N \to \gamma$:
+                <div class="math-box">
+                  $$0 = -\eta'(1) + \gamma \ln 2 - \frac{1}{2}(\ln 2)^2 \implies \eta'(1) = \gamma \ln 2 - \frac{1}{2}(\ln 2)^2$$
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- ข้อที่ 5: โจทย์เดี่ยวข้อที่ 1 จากสไลด์ -->
+          <div class="example-box">
+            <div class="example-title">ข้อที่ 5 (โจทย์เดี่ยว): เอกลักษณ์ความสัมพันธ์ของฟังก์ชันซีตากับผลคูณของฟังก์ชันตัวหาร $\sigma_a(n)\sigma_b(n)$</div>
+            <p>
+              <strong>โจทย์:</strong> จงพิสูจน์เอกลักษณ์ความสัมพันธ์ของฟังก์ชันซีตากับผลรวมของฟังก์ชันตัวหาร ($\sigma_a \sigma_b$) ต่อไปนี้ (สำหรับค่าของตัวแปรที่ทำให้อนุกรมและผลคูณลู่เข้าอย่างสมบูรณ์):
+            </p>
+            <div class="math-box">
+              $$\sum_{n=1}^{\infty} \frac{\sigma_a(n)\sigma_b(n)}{n^s} = \frac{\zeta(s)\zeta(s-a)\zeta(s-b)\zeta(s-a-b)}{\zeta(2s-a-b)}$$
+            </div>
+            <span class="step-label">วิธีทำอย่างละเอียด</span>
+            <ol class="step-list">
+              <li>
+                <strong>การเขียนอนุกรมดิริชเลต์ในรูปผลคูณของออยเลอร์ (สมการ 1.1.2):</strong>
+                เนื่องจาก $\sigma_a(n) = \sum_{d \mid n} d^a$ เป็นฟังก์ชันแบบ multiplicative ผลคูณ $\sigma_a(n)\sigma_b(n)$ จึงเป็นฟังก์ชันแบบ multiplicative ด้วย จึงสามารถกระจายอนุกรมเป็นผลคูณของจำนวนเฉพาะ $p$ ได้ว่า:
+                <div class="math-box">
+                  $$\sum_{n=1}^{\infty} \frac{\sigma_a(n)\sigma_b(n)}{n^s} = \prod_{p} \left(\sum_{m=0}^{\infty} \frac{\sigma_a(p^m)\sigma_b(p^m)}{p^{ms}}\right)$$
+                </div>
+              </li>
+              <li>
+                <strong>การหาค่า $\sigma_a(p^m)$ ด้วยอนุกรมเรขาคณิต:</strong>
+                ตัวหารบวกทั้งหมดของ $p^m$ คือ $1, p, p^2, \dots, p^m$ ดังนั้นผลรวมกำลังที่ $a$ ของตัวหารเหล่านี้คือ:
+                <div class="math-box">
+                  $$\sigma_a(p^m) = \sum_{j=0}^{m} (p^j)^a = 1 + p^a + p^{2a} + \cdots + p^{ma} = \frac{1 - p^{(m+1)a}}{1 - p^a}$$
+                </div>
+                ในทำนองเดียวกัน $\sigma_b(p^m) = \frac{1 - p^{(m+1)b}}{1 - p^b}$ แทนลงในพจน์ภายในผลคูณจะได้:
+                <div class="math-box">
+                  $$\sum_{m=0}^{\infty} \frac{\sigma_a(p^m)\sigma_b(p^m)}{p^{ms}} = \sum_{m=0}^{\infty} \frac{\big(1 - p^{(m+1)a}\big)\big(1 - p^{(m+1)b}\big)}{\big(1 - p^a\big)\big(1 - p^b\big)p^{ms}}$$
+                </div>
+              </li>
+              <li>
+                <strong>การแทนตัวแปรและรวมอนุกรมเรขาคณิต:</strong>
+                กำหนดให้ $z = p^{-s}$, $x = p^a$, $y = p^b$ จะได้ว่า $p^{-ms} = z^m$ และ $p^{(m+1)a} = x \cdot x^m$, $p^{(m+1)b} = y \cdot y^m$ เมื่อกระจายตัวเศษแล้วรวมอนุกรมเรขาคณิตเทียบกับ $m$ จะได้:
+                <div class="math-box">
+                  $$\frac{1}{(1-p^a)(1-p^b)} \sum_{m=0}^{\infty} (1 - x^{m+1})(1 - y^{m+1})z^m = \frac{1 - xyz^2}{(1 - z)(1 - xz)(1 - yz)(1 - xyz)}$$
+                </div>
+              </li>
+              <li>
+                <strong>การนำผลคูณทุกจำนวนเฉพาะ $p$ มาเชื่อมกับฟังก์ชันซีตาตามสมการ (1.1.2):</strong>
+                เมื่อนำผลคูณ $\prod_p$ มาพิจารณาแต่ละแฟกเตอร์โดยใช้เอกลักษณ์ $\prod_p (1 - w)^{-1} = \zeta(\cdot)$ จะได้ว่า:
+                <div class="math-box">
+                  $$\begin{aligned}
+                  \prod_{p} (1 - z)^{-1} &= \prod_{p} \left(1 - \frac{1}{p^s}\right)^{-1} = \zeta(s) \\
+                  \prod_{p} (1 - xz)^{-1} &= \prod_{p} \left(1 - \frac{1}{p^{s-a}}\right)^{-1} = \zeta(s-a) \\
+                  \prod_{p} (1 - yz)^{-1} &= \prod_{p} \left(1 - \frac{1}{p^{s-b}}\right)^{-1} = \zeta(s-b) \\
+                  \prod_{p} (1 - xyz)^{-1} &= \prod_{p} \left(1 - \frac{1}{p^{s-a-b}}\right)^{-1} = \zeta(s-a-b) \\
+                  \prod_{p} (1 - xyz^2) &= \prod_{p} \left(1 - \frac{1}{p^{2s-a-b}}\right) = \frac{1}{\zeta(2s-a-b)}
+                  \end{aligned}$$
+                </div>
+                นำทุกส่วนมาคูณรวมกันจะได้เอกลักษณ์ตามโจทย์:
+                <div class="math-box">
+                  $$\sum_{n=1}^{\infty} \frac{\sigma_a(n)\sigma_b(n)}{n^s} = \frac{\zeta(s)\zeta(s-a)\zeta(s-b)\zeta(s-a-b)}{\zeta(2s-a-b)}$$
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
       </div>
