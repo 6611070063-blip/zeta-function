@@ -165,6 +165,7 @@
       padding: 4px 12px;
       border-radius: 999px;
       font-weight: 600;
+      flex-shrink: 0;
     }
 
     .content-area {
@@ -235,11 +236,31 @@
     .math-box {
       background: var(--accent-soft);
       border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+    .math-box mjx-container {
+      max-width: 100% !important;
+    }
+    .note-list {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
       padding: 14px 18px;
       border-radius: 8px;
-      margin: 16px 0;
-      overflow-x: auto;
+      margin: 14px 0;
+      list-style: none;
     }
+    .note-list li {
+      margin-bottom: 6px;
+    }
+    .note-list li:last-child {
+      margin-bottom: 0;
+    }
+
     .example-box {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -261,11 +282,11 @@
       display: block;
     }
     .step-list {
-      margin: 8px 0 0 20px;
+      margin: 8px 0 0 18px;
       padding: 0;
     }
     .step-list li {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     /* ปุ่มเปลี่ยนหน้าด้านล่าง */
@@ -312,8 +333,25 @@
       .menu-toggle {
         display: inline-block;
       }
+      .topbar {
+        padding: 12px 16px;
+      }
+      .topbar-title {
+        font-size: 0.9rem;
+      }
+      .content-area {
+        padding: 20px 14px 48px;
+      }
       .card {
-        padding: 20px 18px;
+        padding: 18px 14px;
+        border-radius: 12px;
+      }
+      .example-box {
+        padding: 16px 14px;
+      }
+      .math-box {
+        padding: 12px 10px;
+        font-size: 0.92rem;
       }
     }
   </style>
@@ -549,20 +587,18 @@
             <span class="step-label">วิธีทำ</span>
             <p>
               จากค่า $q = 10$ จะได้เซตของตัวหารบวก $d$ ทั้งหมดคือ $\{1, 2, 5, 10\}$<br />
-              หาค่า $\mu(d)$ ของแต่ละตัวหาร
+              หาค่า $\mu(d)$ ของแต่ละตัวหาร:
             </p>
-            <div class="math-box">
-              $$\begin{aligned}
-              \mu(1) &= 1 \\
-              \mu(2) &= -1 \quad (\text{เนื่องจาก } 2 \text{ เป็นจำนวนเฉพาะ}) \\
-              \mu(5) &= -1 \quad (\text{เนื่องจาก } 5 \text{ เป็นจำนวนเฉพาะ}) \\
-              \mu(10) &= 1 \quad (\text{เนื่องจาก } 10 = 2 \times 5 \text{ ซึ่งเป็นผลคูณของจำนวนเฉพาะที่แตกต่างกัน } 2 \text{ ตัว})
-              \end{aligned}$$
-            </div>
+            <ul class="note-list">
+              <li>$\mu(1) = 1$</li>
+              <li>$\mu(2) = -1$ — เนื่องจาก $2$ เป็นจำนวนเฉพาะ</li>
+              <li>$\mu(5) = -1$ — เนื่องจาก $5$ เป็นจำนวนเฉพาะ</li>
+              <li>$\mu(10) = 1$ — เนื่องจาก $10 = 2 \times 5$ ซึ่งเป็นผลคูณของจำนวนเฉพาะที่แตกต่างกัน $2$ ตัว</li>
+            </ul>
             <p>แทนค่าที่ได้ลงในผลรวมดิริชเลต์:</p>
             <div class="math-box">
               $$\begin{aligned}
-              \sum_{d|10} \mu(d) &= \mu(1) + \mu(2) + \mu(5) + \mu(10) \\
+              \sum_{d\mid 10} \mu(d) &= \mu(1) + \mu(2) + \mu(5) + \mu(10) \\
               &= 1 + (-1) + (-1) + 1 = 0
               \end{aligned}$$
             </div>
@@ -697,7 +733,10 @@
                 <strong>การทำซ้ำกับจำนวนเฉพาะทุกตัว ($p_1, p_2, \dots, p_k$):</strong>
                 เมื่อทำเช่นเดียวกันกับจำนวนเฉพาะถัดไป $p_2, p_3, \dots, p_k$ จะได้:
                 <div class="math-box">
-                  $$\left(1 - \frac{1}{2^s}\right)\left(1 - \frac{1}{3^s}\right)\cdots\left(1 - \frac{1}{p_k^s}\right)\zeta(s) = 1 + \sum_{m} \frac{1}{m^s}$$
+                  $$\begin{aligned}
+                  \left(1 - \frac{1}{2^s}\right)\cdots\left(1 - \frac{1}{p_k^s}\right)\zeta(s)
+                  &= 1 + \sum_{m} \frac{1}{m^s}
+                  \end{aligned}$$
                 </div>
                 โดยที่ผลบวกทางขวามือรวมเฉพาะจำนวนเต็ม $m > 1$ ที่ไม่มีตัวประกอบเฉพาะใดอยู่ในเซต $\{2, 3, \dots, p_k\}$ เลย ตามทฤษฎีบทมูลฐานของเลขคณิต จำนวนเต็ม $m > 1$ เหล่านี้จึงมีตัวประกอบเฉพาะอย่างน้อยหนึ่งตัวที่มากกว่า $p_k$ ทำให้ $m > p_k$ เสมอ
               </li>
@@ -705,14 +744,21 @@
                 <strong>การเทคลิมิต $p_k \to \infty$:</strong>
                 เมื่อ $p_k \to \infty$ และ $\sigma > 1$ จะได้ว่า $\left|\sum_{m} \frac{1}{m^s}\right| \le \sum_{n=p_k+1}^{\infty} \frac{1}{n^\sigma} \to 0$ จึงได้ว่า:
                 <div class="math-box">
-                  $$\lim_{p_k \to \infty} \prod_{p \le p_k} \left(1 - \frac{1}{p^s}\right)\zeta(s) = 1 \implies \zeta(s) = \prod_{p} \left(1 - \frac{1}{p^s}\right)^{-1} \quad (\sigma > 1)$$
+                  $$\begin{aligned}
+                  \lim_{p_k \to \infty} \prod_{p \le p_k} \left(1 - \frac{1}{p^s}\right)\zeta(s) &= 1 \\
+                  \implies \zeta(s) &= \prod_{p} \left(1 - \frac{1}{p^s}\right)^{-1}
+                  \end{aligned}$$
                 </div>
+                สำหรับ $\sigma > 1$
               </li>
               <li>
                 <strong>การแสดงว่า $\sum_{p} \frac{1}{p}$ ลู่ออก:</strong>
                 พิจารณาจำนวนจริง $s > 1$ แล้วเทคลอการิทึมธรรมชาติทั้งสองข้างของ $\zeta(s) = \prod_{p} (1 - p^{-s})^{-1}$:
                 <div class="math-box">
-                  $$\ln \zeta(s) = -\sum_{p} \ln(1 - p^{-s}) = \sum_{p} \left(\frac{1}{p^s} + \frac{1}{2p^{2s}} + \frac{1}{3p^{3s}} + \cdots\right)$$
+                  $$\begin{aligned}
+                  \ln \zeta(s) &= -\sum_{p} \ln(1 - p^{-s}) \\
+                  &= \sum_{p} \left(\frac{1}{p^s} + \frac{1}{2p^{2s}} + \frac{1}{3p^{3s}} + \cdots\right)
+                  \end{aligned}$$
                 </div>
                 โดยใช้การกระจายอนุกรม $\ln(1 - x) = -\sum_{j=1}^{\infty} \frac{x^j}{j}$ สำหรับ $|x| < 1$ ผลรวมของพจน์ทั้งหมดตั้งแต่กำลังสองขึ้นไปถูกขอบเขตจำกัดได้เมื่อ $s \to 1^+$ ในขณะที่ $\lim_{s \to 1^+} \zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n} = \infty$ ทำให้ $\ln \zeta(s) \to \infty$ ดังนั้นผลรวมของส่วนกลับของจำนวนเฉพาะ $\sum_{p} \frac{1}{p}$ จึงลู่ออกไปสู่อินฟินิตี
               </li>
@@ -732,8 +778,8 @@
                 สำหรับ $\operatorname{Re}(s) > 1$ ทั้ง $\zeta(s)$ และ $\eta(s)$ ลู่เข้าอย่างสมบูรณ์:
                 <div class="math-box">
                   $$\begin{aligned}
-                  \zeta(s) &= \frac{1}{1^s} + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \frac{1}{5^s} + \frac{1}{6^s} + \cdots \\
-                  \eta(s) &= \frac{1}{1^s} - \frac{1}{2^s} + \frac{1}{3^s} - \frac{1}{4^s} + \frac{1}{5^s} - \frac{1}{6^s} + \cdots
+                  \zeta(s) &= \frac{1}{1^s} + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots \\
+                  \eta(s) &= \frac{1}{1^s} - \frac{1}{2^s} + \frac{1}{3^s} - \frac{1}{4^s} + \cdots
                   \end{aligned}$$
                 </div>
               </li>
@@ -741,21 +787,30 @@
                 <strong>การหาผลต่าง $\zeta(s) - \eta(s)$:</strong>
                 นำสมการของ $\eta(s)$ ลบออกจาก $\zeta(s)$ พจน์ที่เป็นเลขคี่ทั้งหมดจะหักล้างกันหมด เหลือเฉพาะพจน์ที่เป็นเลขคู่:
                 <div class="math-box">
-                  $$\zeta(s) - \eta(s) = 2\left(\frac{1}{2^s} + \frac{1}{4^s} + \frac{1}{6^s} + \cdots\right) = 2 \sum_{k=1}^{\infty} \frac{1}{(2k)^s}$$
+                  $$\begin{aligned}
+                  \zeta(s) - \eta(s) &= 2\left(\frac{1}{2^s} + \frac{1}{4^s} + \frac{1}{6^s} + \cdots\right) \\
+                  &= 2 \sum_{k=1}^{\infty} \frac{1}{(2k)^s}
+                  \end{aligned}$$
                 </div>
               </li>
               <li>
                 <strong>การดึงตัวร่วมและจัดรูป:</strong>
                 เนื่องจาก $(2k)^s = 2^s k^s$ จึงได้ว่า:
                 <div class="math-box">
-                  $$\zeta(s) - \eta(s) = \frac{2}{2^s} \sum_{k=1}^{\infty} \frac{1}{k^s} = 2^{1-s}\zeta(s) \implies \eta(s) = \left(1 - 2^{1-s}\right)\zeta(s)$$
+                  $$\begin{aligned}
+                  \zeta(s) - \eta(s) &= \frac{2}{2^s} \sum_{k=1}^{\infty} \frac{1}{k^s} = 2^{1-s}\zeta(s) \\
+                  \implies \eta(s) &= \left(1 - 2^{1-s}\right)\zeta(s)
+                  \end{aligned}$$
                 </div>
               </li>
               <li>
                 <strong>การคำนวณค่า $\eta(2)$:</strong>
                 แทนค่า $s = 2$ และ $\zeta(2) = \frac{\pi^2}{6}$ ลงในเอกลักษณ์ที่ได้:
                 <div class="math-box">
-                  $$\eta(2) = \left(1 - 2^{1-2}\right)\zeta(2) = \left(1 - \frac{1}{2}\right)\cdot \frac{\pi^2}{6} = \frac{1}{2} \cdot \frac{\pi^2}{6} = \frac{\pi^2}{12}$$
+                  $$\begin{aligned}
+                  \eta(2) &= \left(1 - 2^{1-2}\right)\zeta(2) \\
+                  &= \left(1 - \frac{1}{2}\right)\cdot \frac{\pi^2}{6} = \frac{\pi^2}{12}
+                  \end{aligned}$$
                 </div>
                 ดังนั้น $1 - \frac{1}{4} + \frac{1}{9} - \frac{1}{16} + \cdots = \frac{\pi^2}{12}$
               </li>
@@ -772,20 +827,33 @@
             <ol class="step-list">
               <li>
                 <strong>สมบัติพื้นฐานของผลรวมฟังก์ชันเมอบิอุส:</strong>
-                จากสมการ (1.1.5) ทราบว่า $\sum_{k \mid m} \mu(k) = 1$ เมื่อ $m = 1$ และเป็น $0$ เมื่อ $m > 1$ (เมื่อเขียน $m = p_1^{a_1} p_2^{a_2} \cdots p_r^{a_r}$ จะได้ $\prod_{i=1}^{r} \big(\mu(1) + \mu(p_i) + \mu(p_i^2) + \cdots + \mu(p_i^{a_i})\big) = \prod_{i=1}^{r} (1 - 1 + 0 + \cdots + 0)$)
+                จากสมการ (1.1.5) ทราบว่า $\sum_{k \mid m} \mu(k) = 1$ เมื่อ $m = 1$ และเป็น $0$ เมื่อ $m > 1$ (เมื่อเขียน $m = p_1^{a_1} p_2^{a_2} \cdots p_r^{a_r}$ จะได้:
+                <div class="math-box">
+                  $$\begin{aligned}
+                  \prod_{i=1}^{r} \big(\mu(1) + \mu(p_i) + \cdots + \mu(p_i^{a_i})\big)
+                  &= \prod_{i=1}^{r} (1 - 1 + 0 + \cdots)
+                  \end{aligned}$$
+                </div>
+                ซึ่งเท่ากับ $0$ สำหรับทุก $m > 1$)
               </li>
               <li>
                 <strong>การแทนค่า $g(d)$ ลงในนิพจน์ที่ต้องการพิสูจน์:</strong>
                 พิจารณาทางขวามือของสูตรผกผัน:
                 <div class="math-box">
-                  $$S = \sum_{d \mid n} \mu\left(\frac{n}{d}\right) g(d) = \sum_{d \mid n} \mu\left(\frac{n}{d}\right) \sum_{c \mid d} f(c)$$
+                  $$\begin{aligned}
+                  S &= \sum_{d \mid n} \mu\left(\frac{n}{d}\right) g(d) \\
+                  &= \sum_{d \mid n} \mu\left(\frac{n}{d}\right) \sum_{c \mid d} f(c)
+                  \end{aligned}$$
                 </div>
               </li>
               <li>
                 <strong>การสลับลำดับการบวก (เปลี่ยนดัชนีผลรวม):</strong>
                 เงื่อนไข $c \mid d$ และ $d \mid n$ สมมูลกับการที่ $c \mid n$ และเขียน $d = c \cdot k$ โดยที่ $k \mid \frac{n}{c}$ เมื่อจัดกลุ่มใหม่โดยให้ผลรวมชั้นนอกเป็น $c \mid n$ จะได้:
                 <div class="math-box">
-                  $$S = \sum_{c \mid n} f(c) \sum_{k \mid (n/c)} \mu\left(\frac{n/c}{k}\right) = \sum_{c \mid n} f(c) \sum_{t \mid (n/c)} \mu(t)$$
+                  $$\begin{aligned}
+                  S &= \sum_{c \mid n} f(c) \sum_{k \mid (n/c)} \mu\left(\frac{n/c}{k}\right) \\
+                  &= \sum_{c \mid n} f(c) \sum_{t \mid (n/c)} \mu(t)
+                  \end{aligned}$$
                 </div>
               </li>
               <li>
@@ -822,14 +890,20 @@
                 <strong>การจัดรูป $F(N)$ ด้วยสมบัติลอการิทึม:</strong>
                 ใช้ $\ln m = \ln(2m) - \ln 2$ จะได้ว่า:
                 <div class="math-box">
-                  $$F(N) = 2 \sum_{m=1}^{N} \frac{\ln(2m)}{2m} - (\ln 2) H_N - \frac{1}{2}(\ln N)^2$$
+                  $$\begin{aligned}
+                  F(N) &= 2 \sum_{m=1}^{N} \frac{\ln(2m)}{2m} - (\ln 2) H_N \\
+                  &\quad - \frac{1}{2}(\ln N)^2
+                  \end{aligned}$$
                 </div>
               </li>
               <li>
                 <strong>การคำนวณผลต่าง $F(2N) - F(N)$:</strong>
                 กระจาย $\frac{1}{2}\big(\ln(2N)\big)^2 = \frac{1}{2}(\ln N)^2 + (\ln 2)(\ln N) + \frac{1}{2}(\ln 2)^2$ แล้วนำ $F(N)$ มาลบออก พจน์ $\frac{1}{2}(\ln N)^2$ จะหักล้างกัน:
                 <div class="math-box">
-                  $$F(2N) - F(N) = \left(\sum_{j=1}^{2N} \frac{\ln j}{j} - 2 \sum_{m=1}^{N} \frac{\ln(2m)}{2m}\right) + (\ln 2)(H_N - \ln N) - \frac{1}{2}(\ln 2)^2$$
+                  $$\begin{aligned}
+                  F(2N) - F(N) &= \left(\sum_{j=1}^{2N} \frac{\ln j}{j} - 2 \sum_{m=1}^{N} \frac{\ln(2m)}{2m}\right) \\
+                  &\quad + (\ln 2)(H_N - \ln N) - \frac{1}{2}(\ln 2)^2
+                  \end{aligned}$$
                 </div>
                 การลบผลบวกพจน์ทั้งหมดตั้งแต่ $1$ ถึง $2N$ ด้วยสองเท่าของพจน์เลขคู่ จะเหลือเป็นอนุกรมสลับ $\sum_{j=1}^{2N} \frac{(-1)^{j-1}\ln j}{j}$
               </li>
@@ -837,7 +911,10 @@
                 <strong>การเทคลิมิต $N \to \infty$ เพื่อหา $\eta'(1)$:</strong>
                 เมื่อให้ $N \to \infty$ จะได้ $\sum_{j=1}^{2N} \frac{(-1)^{j-1}\ln j}{j} \to -\eta'(1)$ และ $H_N - \ln N \to \gamma$:
                 <div class="math-box">
-                  $$0 = -\eta'(1) + \gamma \ln 2 - \frac{1}{2}(\ln 2)^2 \implies \eta'(1) = \gamma \ln 2 - \frac{1}{2}(\ln 2)^2$$
+                  $$\begin{aligned}
+                  0 &= -\eta'(1) + \gamma \ln 2 - \frac{1}{2}(\ln 2)^2 \\
+                  \implies \eta'(1) &= \gamma \ln 2 - \frac{1}{2}(\ln 2)^2
+                  \end{aligned}$$
                 </div>
               </li>
             </ol>
@@ -865,7 +942,7 @@
                 <strong>การหาค่า $\sigma_a(p^m)$ ด้วยอนุกรมเรขาคณิต:</strong>
                 ตัวหารบวกทั้งหมดของ $p^m$ คือ $1, p, p^2, \dots, p^m$ ดังนั้นผลรวมกำลังที่ $a$ ของตัวหารเหล่านี้คือ:
                 <div class="math-box">
-                  $$\sigma_a(p^m) = \sum_{j=0}^{m} (p^j)^a = 1 + p^a + p^{2a} + \cdots + p^{ma} = \frac{1 - p^{(m+1)a}}{1 - p^a}$$
+                  $$\sigma_a(p^m) = \sum_{j=0}^{m} (p^j)^a = 1 + p^a + \cdots + p^{ma} = \frac{1 - p^{(m+1)a}}{1 - p^a}$$
                 </div>
                 ในทำนองเดียวกัน $\sigma_b(p^m) = \frac{1 - p^{(m+1)b}}{1 - p^b}$ แทนลงในพจน์ภายในผลคูณจะได้:
                 <div class="math-box">
@@ -876,7 +953,10 @@
                 <strong>การแทนตัวแปรและรวมอนุกรมเรขาคณิต:</strong>
                 กำหนดให้ $z = p^{-s}$, $x = p^a$, $y = p^b$ จะได้ว่า $p^{-ms} = z^m$ และ $p^{(m+1)a} = x \cdot x^m$, $p^{(m+1)b} = y \cdot y^m$ เมื่อกระจายตัวเศษแล้วรวมอนุกรมเรขาคณิตเทียบกับ $m$ จะได้:
                 <div class="math-box">
-                  $$\frac{1}{(1-p^a)(1-p^b)} \sum_{m=0}^{\infty} (1 - x^{m+1})(1 - y^{m+1})z^m = \frac{1 - xyz^2}{(1 - z)(1 - xz)(1 - yz)(1 - xyz)}$$
+                  $$\begin{aligned}
+                  &\frac{1}{(1-p^a)(1-p^b)} \sum_{m=0}^{\infty} (1 - x^{m+1})(1 - y^{m+1})z^m \\
+                  &\quad = \frac{1 - xyz^2}{(1 - z)(1 - xz)(1 - yz)(1 - xyz)}
+                  \end{aligned}$$
                 </div>
               </li>
               <li>
@@ -884,11 +964,11 @@
                 เมื่อนำผลคูณ $\prod_p$ มาพิจารณาแต่ละแฟกเตอร์โดยใช้เอกลักษณ์ $\prod_p (1 - w)^{-1} = \zeta(\cdot)$ จะได้ว่า:
                 <div class="math-box">
                   $$\begin{aligned}
-                  \prod_{p} (1 - z)^{-1} &= \prod_{p} \left(1 - \frac{1}{p^s}\right)^{-1} = \zeta(s) \\
-                  \prod_{p} (1 - xz)^{-1} &= \prod_{p} \left(1 - \frac{1}{p^{s-a}}\right)^{-1} = \zeta(s-a) \\
-                  \prod_{p} (1 - yz)^{-1} &= \prod_{p} \left(1 - \frac{1}{p^{s-b}}\right)^{-1} = \zeta(s-b) \\
-                  \prod_{p} (1 - xyz)^{-1} &= \prod_{p} \left(1 - \frac{1}{p^{s-a-b}}\right)^{-1} = \zeta(s-a-b) \\
-                  \prod_{p} (1 - xyz^2) &= \prod_{p} \left(1 - \frac{1}{p^{2s-a-b}}\right) = \frac{1}{\zeta(2s-a-b)}
+                  \prod_{p} (1 - z)^{-1} &= \zeta(s), \qquad
+                  \prod_{p} (1 - xz)^{-1} = \zeta(s-a) \\
+                  \prod_{p} (1 - yz)^{-1} &= \zeta(s-b), \qquad
+                  \prod_{p} (1 - xyz)^{-1} = \zeta(s-a-b) \\
+                  \prod_{p} (1 - xyz^2) &= \frac{1}{\zeta(2s-a-b)}
                   \end{aligned}$$
                 </div>
                 นำทุกส่วนมาคูณรวมกันจะได้เอกลักษณ์ตามโจทย์:
