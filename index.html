@@ -1,3 +1,15 @@
+จัดให้ครบทั้ง 4 ข้อตามที่อาจารย์แจ้งเป๊ะๆ เลยค่ะ! เวอร์ชันนี้ได้ปรับปรุงหน้า **07** ให้เป็น **ช่องพิมพ์คำตอบเอง (Text Input)** แทนปุ่มตัวเลือกครบทั้ง 5 ข้อ พร้อมตรวจคำตอบได้หลายรูปแบบ (เช่น พิมพ์ `pi^2/12`, `π²/12` หรือ `π^2/12` ระบบก็ตรวจว่าถูก) และมีปุ่ม **ซ่อน/แสดงเฉลยวิธีทำอย่างละเอียด** ไว้ให้ครบทุกข้อ
+
+### สรุปสิ่งที่อัปเดตให้ครบตามเกณฑ์อาจารย์
+
+1. **แถบเมนูเลือกหัวข้อ (01–07):** ครบถ้วน ไม่มีวงเล็บ `(ตรวจคำตอบได้)` และไม่มีคำว่า `(โจทย์เดี่ยว)`
+2. **ไม่มีแถบคะแนน:** ไม่มีการนับคะแนนรวม แสดงเฉพาะผลการตรวจถูก/ผิดและคำอธิบายรายข้อ
+3. **เปลี่ยนทั้งหน้าเมื่อกดเมนู:** ไม่ใช่เว็บเลื่อนแนวตั้งหน้าเดียว กดหัวข้อด้านซ้ายแล้วหน้าเนื้อหาเปลี่ยนทันที
+4. **โจทย์แบบพิมพ์คำตอบ + เฉลยละเอียด (หน้า 07 ทั้ง 5 ข้อ):** เปลี่ยนจากตัวเลือกเป็นช่องพิมพ์คำตอบ `<input type="text">` พร้อมปุ่มตรวจคำตอบและปุ่มกดเปิด-ปิดเฉลยละเอียดครบทุกข้อ (และปรับบรรทัดท้ายหน้า 02 จาก `\zeta(s) > 0` เป็น `|\zeta(s)| > 0` ให้ถูกต้องตามคณิตศาสตร์เชิงซ้อนแล้วด้วยค่ะ)
+
+คัดลอกโค้ดทั้งหมดในกรอบด้านล่าง (เริ่มตั้งแต่ `<!DOCTYPE html>` จนถึง `</html>`) ไปวางทับไฟล์ `index.html` บน GitHub แล้วกด **Commit changes** ได้เลยค่ะ
+
+```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -315,47 +327,49 @@
       margin-bottom: 14px;
     }
 
-    /* กล่องโต้ตอบตรวจคำตอบในหน้า 07 */
-    .quiz-panel {
+    /* กล่องพิมพ์คำตอบและตรวจผลในหน้า 07 */
+    .answer-panel {
       background: #ffffff;
       border: 1px solid #bfdbfe;
       border-radius: 12px;
       padding: 18px 20px;
       margin: 16px 0;
     }
-    .quiz-question {
+    .answer-question {
       font-weight: 700;
       color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .answer-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .answer-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
       margin-bottom: 12px;
     }
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .quiz-option {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
+    .answer-input {
+      flex: 1;
+      min-width: 220px;
       padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: #0f172a;
       background: #f8fafc;
+      outline: none;
       transition: border-color 0.15s, background 0.15s;
     }
-    .quiz-option:hover {
+    .answer-input:focus {
       border-color: var(--accent);
-      background: var(--accent-soft);
+      background: #ffffff;
     }
-    .quiz-option input[type="radio"] {
-      margin-top: 5px;
-      accent-color: var(--accent);
-      transform: scale(1.15);
-      cursor: pointer;
-    }
-    .quiz-actions {
+    .answer-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -389,26 +403,26 @@
     .btn-toggle-proof:hover {
       background: #f1f5f9;
     }
-    .quiz-feedback {
+    .answer-feedback {
       margin-top: 12px;
       padding: 12px 16px;
       border-radius: 10px;
       font-size: 0.95rem;
       display: none;
     }
-    .quiz-feedback.correct {
+    .answer-feedback.correct {
       display: block;
       background: #dcfce7;
       border: 1px solid #86efac;
       color: #14532d;
     }
-    .quiz-feedback.wrong {
+    .answer-feedback.wrong {
       display: block;
       background: #fee2e2;
       border: 1px solid #fca5a5;
       color: #7f1d1d;
     }
-    .quiz-feedback.warn {
+    .answer-feedback.warn {
       display: block;
       background: #fef9c3;
       border: 1px solid #fde047;
@@ -480,7 +494,7 @@
         padding: 18px 14px;
         border-radius: 12px;
       }
-      .example-box, .derivation-box, .quiz-panel {
+      .example-box, .derivation-box, .answer-panel {
         padding: 16px 14px;
       }
       .math-box {
@@ -633,7 +647,7 @@
           <div class="math-box">
             $$\left|\left(1 - \frac{1}{2^s}\right)\dots\left(1 - \frac{1}{P^s}\right)\zeta(s)\right| \ge 1 - \frac{1}{(P+1)^\sigma} - \frac{1}{(P+2)^\sigma} - \dots > 0$$
           </div>
-          <p>ถ้า $P$ มีค่ามากพอ ดังนั้น $\zeta(s) > 0$</p>
+          <p>ถ้า $P$ มีค่ามากพอ ดังนั้น $|\zeta(s)| > 0$ (นั่นคือ $\zeta(s) \neq 0$ สำหรับทุก $s$ ที่ $\sigma > 1$)</p>
         </div>
       </div>
 
@@ -903,7 +917,7 @@
             <h3 class="topic-heading">แบบฝึกหัดและการพิสูจน์ขั้นสูงเกี่ยวกับฟังก์ชันซีตาของรีมัน</h3>
           </div>
           <div class="topic-sub">
-            รวมโจทย์พิสูจน์และแบบฝึกหัดทบทวนความเข้าใจครบทั้ง 5 ข้อ พร้อมแสดงวิธีพิสูจน์อย่างละเอียด
+            รวมโจทย์พิสูจน์และแบบฝึกหัดทบทวนความเข้าใจครบทั้ง 5 ข้อ พิมพ์คำตอบเพื่อตรวจสอบพร้อมแสดงเฉลยวิธีพิสูจน์อย่างละเอียด
           </div>
 
           <!-- ข้อที่ 1 -->
@@ -913,32 +927,19 @@
               <strong>โจทย์:</strong> ให้ $s = \sigma + it$ โดยที่ $\sigma > 1$ จงแสดงความเชื่อมโยงระหว่างอนุกรมดิริชเลต์ $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ และผลคูณของออยเลอร์ $\prod_{p} \left(1 - \frac{1}{p^s}\right)^{-1}$ พร้อมใช้ผลลัพธ์นี้แสดงว่าผลรวมของส่วนกลับของจำนวนเฉพาะทั้งหมด $\sum_{p} \frac{1}{p}$ ลู่ออก (Diverges)
             </p>
 
-            <!-- ส่วนโต้ตอบตรวจคำตอบ ข้อ 1 -->
-            <div class="quiz-panel" data-quiz="q1">
-              <div class="quiz-question">ทดสอบความเข้าใจข้อที่ 1: เหตุผลหลักที่ทำให้ $\sum_{p} \frac{1}{p}$ ลู่ออกเมื่อพิจารณา $\ln\zeta(s)$ ขณะ $s \to 1^+$ คือข้อใด?</div>
-              <div class="quiz-options">
-                <label class="quiz-option">
-                  <input type="radio" name="q1" value="a" />
-                  <span>เพราะ $\lim_{s \to 1^+} \ln\zeta(s) = \infty$ ในขณะที่ผลรวมพจน์กำลังสองขึ้นไป $\sum_p \sum_{j=2}^{\infty} \frac{1}{j p^{js}}$ มีขอบเขตจำกัด</span>
-                </label>
-                <label class="quiz-option">
-                  <input type="radio" name="q1" value="b" />
-                  <span>เพราะ $\lim_{s \to 1^+} \zeta(s) = 0$ ทำให้ $\ln\zeta(s)$ หาค่าไม่ได้</span>
-                </label>
-                <label class="quiz-option">
-                  <input type="radio" name="q1" value="c" />
-                  <span>เพราะอนุกรม $\sum_{n=1}^{\infty} \frac{1}{n^s}$ ลู่เข้าที่ $s = 1$</span>
-                </label>
+            <div class="answer-panel">
+              <div class="answer-question">คำถามข้อที่ 1: อนุกรมผลรวมของส่วนกลับของจำนวนเฉพาะ $\sum_{p} \frac{1}{p}$ ลู่เข้า หรือ ลู่ออก?</div>
+              <div class="answer-hint">พิมพ์คำตอบ เช่น ลู่ออก</div>
+              <div class="answer-input-row">
+                <input type="text" class="answer-input" id="ans-q1" placeholder="พิมพ์คำตอบที่นี่..." />
+                <button type="button" class="btn-check" onclick="checkTextAnswer('q1')">ตรวจคำตอบ</button>
+                <button type="button" class="btn-toggle-proof" onclick="toggleProof('proof-1')">แสดง/ซ่อนเฉลยละเอียด</button>
               </div>
-              <div class="quiz-actions">
-                <button type="button" class="btn-check" onclick="checkQuiz('q1', 'a', 'ถูกต้อง! เมื่อ s → 1⁺ ค่า ζ(s) ลู่ออกสู่อนันต์ ทำให้ ln ζ(s) → ∞ แต่ส่วนหางตั้งแต่กำลังสองขึ้นไปมีขอบเขตจำกัด ก้อนแรก ∑ 1/p จึงต้องลู่ออกตามไปด้วย', 'ยังไม่ถูก: ลองสังเกตพฤติกรรมของอนุกรมฮาร์มอนิก ζ(1) และขอบเขตของพจน์ยกกำลังสองขึ้นไปในบทพิสูจน์ด้านล่างค่ะ')">ตรวจคำตอบ</button>
-                <button type="button" class="btn-toggle-proof" onclick="toggleProof('proof-1', this)">แสดง/ซ่อนวิธีพิสูจน์อย่างละเอียด</button>
-              </div>
-              <div class="quiz-feedback" id="fb-q1"></div>
+              <div class="answer-feedback" id="fb-q1"></div>
             </div>
 
-            <div class="proof-solution" id="proof-1">
-              <span class="step-label">วิธีทำอย่างละเอียด</span>
+            <div class="proof-solution hidden" id="proof-1">
+              <span class="step-label">เฉลยวิธีทำอย่างละเอียด</span>
               <ol class="step-list">
                 <li>
                   <strong>การขยายพจน์และกรองพหุคูณของจำนวนเฉพาะ:</strong>
@@ -997,32 +998,19 @@
               <strong>โจทย์:</strong> กำหนดฟังก์ชัน Dirichlet Eta สำหรับ $\operatorname{Re}(s) > 0$ โดย $\eta(s) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^s}$ จงพิสูจน์ว่าสำหรับ $\operatorname{Re}(s) > 1$ จะได้เอกลักษณ์ $\eta(s) = \left(1 - 2^{1-s}\right)\zeta(s)$ และใช้ผลลัพธ์นี้หาค่าของ $\eta(2) = 1 - \frac{1}{4} + \frac{1}{9} - \frac{1}{16} + \cdots$ เมื่อกำหนดให้ $\zeta(2) = \frac{\pi^2}{6}$
             </p>
 
-            <!-- ส่วนโต้ตอบตรวจคำตอบ ข้อ 2 -->
-            <div class="quiz-panel" data-quiz="q2">
-              <div class="quiz-question">ทดสอบความเข้าใจข้อที่ 2: ค่าของอนุกรมสลับ $\eta(2) = 1 - \frac{1}{4} + \frac{1}{9} - \frac{1}{16} + \cdots$ มีค่าเท่ากับข้อใด?</div>
-              <div class="quiz-options">
-                <label class="quiz-option">
-                  <input type="radio" name="q2" value="a" />
-                  <span>$\frac{\pi^2}{6}$</span>
-                </label>
-                <label class="quiz-option">
-                  <input type="radio" name="q2" value="b" />
-                  <span>$\frac{\pi^2}{12}$</span>
-                </label>
-                <label class="quiz-option">
-                  <input type="radio" name="q2" value="c" />
-                  <span>$\frac{\pi^2}{24}$</span>
-                </label>
+            <div class="answer-panel">
+              <div class="answer-question">คำถามข้อที่ 2: จงหาค่าของ $\eta(2) = 1 - \frac{1}{4} + \frac{1}{9} - \frac{1}{16} + \cdots$</div>
+              <div class="answer-hint">พิมพ์คำตอบในรูปเศษส่วน เช่น pi^2/12 หรือ π²/12</div>
+              <div class="answer-input-row">
+                <input type="text" class="answer-input" id="ans-q2" placeholder="พิมพ์คำตอบที่นี่..." />
+                <button type="button" class="btn-check" onclick="checkTextAnswer('q2')">ตรวจคำตอบ</button>
+                <button type="button" class="btn-toggle-proof" onclick="toggleProof('proof-2')">แสดง/ซ่อนเฉลยละเอียด</button>
               </div>
-              <div class="quiz-actions">
-                <button type="button" class="btn-check" onclick="checkQuiz('q2', 'b', 'ถูกต้อง! แทน s = 2 ลงใน η(s) = (1 - 2^(1-s))ζ(s) จะได้ η(2) = (1 - 1/2)(π²/6) = π²/12', 'ยังไม่ถูก: ลองแทน s = 2 ลงในตัวประกอบ (1 - 2^(1-s)) แล้วคูณกับ ζ(2) = π²/6 ดูนะคะ')">ตรวจคำตอบ</button>
-                <button type="button" class="btn-toggle-proof" onclick="toggleProof('proof-2', this)">แสดง/ซ่อนวิธีพิสูจน์อย่างละเอียด</button>
-              </div>
-              <div class="quiz-feedback" id="fb-q2"></div>
+              <div class="answer-feedback" id="fb-q2"></div>
             </div>
 
-            <div class="proof-solution" id="proof-2">
-              <span class="step-label">วิธีทำอย่างละเอียด</span>
+            <div class="proof-solution hidden" id="proof-2">
+              <span class="step-label">เฉลยวิธีทำอย่างละเอียด</span>
               <ol class="step-list">
                 <li>
                   <strong>การกระจายพจน์และเปรียบเทียบ $\zeta(s)$ กับ $\eta(s)$:</strong>
@@ -1076,32 +1064,19 @@
               <strong>โจทย์:</strong> ให้ $f, g : \mathbb{N} \to \mathbb{C}$ เป็นฟังก์ชันเลขคณิต และ $\mu(n)$ คือฟังก์ชันเมอบิอุส จงพิสูจน์ว่าหาก $g(n) = \sum_{d \mid n} f(d)$ สำหรับทุกจำนวนเต็มบวก $n$ แล้วจะได้ว่า $f(n) = \sum_{d \mid n} \mu\left(\frac{n}{d}\right) g(d)$
             </p>
 
-            <!-- ส่วนโต้ตอบตรวจคำตอบ ข้อ 3 -->
-            <div class="quiz-panel" data-quiz="q3">
-              <div class="quiz-question">ทดสอบความเข้าใจข้อที่ 3: เมื่อสลับลำดับผลรวมในสูตรผกผันเมอบิอุส พจน์ชั้นใน $\sum_{t \mid (n/c)} \mu(t)$ จะมีค่าไม่เป็นศูนย์เฉพาะในกรณีใด?</div>
-              <div class="quiz-options">
-                <label class="quiz-option">
-                  <input type="radio" name="q3" value="a" />
-                  <span>เมื่อ $c = 1$ เท่านั้น</span>
-                </label>
-                <label class="quiz-option">
-                  <input type="radio" name="q3" value="b" />
-                  <span>เมื่อ $c = n$ (ซึ่งทำให้ $n/c = 1$ และ $\mu(1) = 1$)</span>
-                </label>
-                <label class="quiz-option">
-                  <input type="radio" name="q3" value="c" />
-                  <span>เมื่อ $c$ เป็นจำนวนเฉพาะที่หาร $n$ ลงตัว</span>
-                </label>
+            <div class="answer-panel">
+              <div class="answer-question">คำถามข้อที่ 3: เมื่อสลับลำดับผลรวมในบทพิสูจน์ พจน์ชั้นใน $\sum_{t \mid (n/c)} \mu(t)$ จะมีค่าเท่ากับ $1$ เมื่อ $c$ มีค่าเท่ากับตัวแปรใด?</div>
+              <div class="answer-hint">พิมพ์คำตอบเป็นตัวแปร เช่น n หรือ 1</div>
+              <div class="answer-input-row">
+                <input type="text" class="answer-input" id="ans-q3" placeholder="พิมพ์คำตอบที่นี่..." />
+                <button type="button" class="btn-check" onclick="checkTextAnswer('q3')">ตรวจคำตอบ</button>
+                <button type="button" class="btn-toggle-proof" onclick="toggleProof('proof-3')">แสดง/ซ่อนเฉลยละเอียด</button>
               </div>
-              <div class="quiz-actions">
-                <button type="button" class="btn-check" onclick="checkQuiz('q3', 'b', 'ถูกต้อง! ตามสมบัติ ∑_{t|m} μ(t) = 1 เฉพาะเมื่อ m = 1 ดังนั้น n/c = 1 ซึ่งหมายถึง c = n จึงเหลือเพียงพจน์ f(n) เพียงตัวเดียว', 'ยังไม่ถูก: ลองดูเงื่อนไขของสมการ (1.1.5) ว่าผลรวมของ μ(t) เป็น 1 เมื่อตัวตั้งหารเท่ากับเท่าไร')">ตรวจคำตอบ</button>
-                <button type="button" class="btn-toggle-proof" onclick="toggleProof('proof-3', this)">แสดง/ซ่อนวิธีพิสูจน์อย่างละเอียด</button>
-              </div>
-              <div class="quiz-feedback" id="fb-q3"></div>
+              <div class="answer-feedback" id="fb-q3"></div>
             </div>
 
-            <div class="proof-solution" id="proof-3">
-              <span class="step-label">วิธีทำอย่างละเอียด</span>
+            <div class="proof-solution hidden" id="proof-3">
+              <span class="step-label">เฉลยวิธีทำอย่างละเอียด</span>
               <ol class="step-list">
                 <li>
                   <strong>สมบัติพื้นฐานของผลรวมฟังก์ชันเมอบิอุส:</strong>
@@ -1153,32 +1128,19 @@
               <strong>โจทย์:</strong> สำหรับ $\operatorname{Re}(s) > 0$ ฟังก์ชัน $\eta(s) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^s}$ มีอนุพันธ์คือ $\eta'(s) = -\sum_{n=1}^{\infty} \frac{(-1)^{n-1} \ln n}{n^s}$ จงแสดงวิธีคำนวณค่าของ $\eta'(1) = -\sum_{n=1}^{\infty} \frac{(-1)^{n-1} \ln n}{n}$ ในรูปของค่าคงตัวออยเลอร์–แมสเคโรนี $\gamma = \lim_{N \to \infty} \left(H_N - \ln N\right)$ (เมื่อ $H_N = \sum_{m=1}^{N} \frac{1}{m}$) และ $\ln 2$
             </p>
 
-            <!-- ส่วนโต้ตอบตรวจคำตอบ ข้อ 4 -->
-            <div class="quiz-panel" data-quiz="q4">
-              <div class="quiz-question">ทดสอบความเข้าใจข้อที่ 4: ค่าของ $\eta'(1)$ ในรูปของค่าคงตัวออยเลอร์–แมสเคโรนี $\gamma$ และ $\ln 2$ คือข้อใด?</div>
-              <div class="quiz-options">
-                <label class="quiz-option">
-                  <input type="radio" name="q4" value="a" />
-                  <span>$\gamma \ln 2 + \frac{1}{2}(\ln 2)^2$</span>
-                </label>
-                <label class="quiz-option">
-                  <input type="radio" name="q4" value="b" />
-                  <span>$\gamma \ln 2 - \frac{1}{2}(\ln 2)^2$</span>
-                </label>
-                <label class="quiz-option">
-                  <input type="radio" name="q4" value="c" />
-                  <span>$\frac{1}{2}(\ln 2)^2 - \gamma \ln 2$</span>
-                </label>
+            <div class="answer-panel">
+              <div class="answer-question">คำถามข้อที่ 4: จงเขียนค่าของ $\eta'(1)$ ในรูปของค่าคงตัว $\gamma$ และ $\ln 2$</div>
+              <div class="answer-hint">พิมพ์คำตอบ เช่น gamma ln 2 - 1/2 (ln 2)^2 หรือ γ ln 2 - (1/2)(ln 2)²</div>
+              <div class="answer-input-row">
+                <input type="text" class="answer-input" id="ans-q4" placeholder="พิมพ์คำตอบที่นี่..." />
+                <button type="button" class="btn-check" onclick="checkTextAnswer('q4')">ตรวจคำตอบ</button>
+                <button type="button" class="btn-toggle-proof" onclick="toggleProof('proof-4')">แสดง/ซ่อนเฉลยละเอียด</button>
               </div>
-              <div class="quiz-actions">
-                <button type="button" class="btn-check" onclick="checkQuiz('q4', 'b', 'ถูกต้อง! เมื่อเทคลิมิต N → ∞ ในสมการ F(2N) - F(N) = 0 จะได้ η′(1) = γ ln 2 - (1/2)(ln 2)²', 'ยังไม่ถูก: ลองตรวจเครื่องหมายหน้า (1/2)(ln 2)² ตอนย้ายข้างสมการ 0 = -η′(1) + γ ln 2 - (1/2)(ln 2)² ดูค่ะ')">ตรวจคำตอบ</button>
-                <button type="button" class="btn-toggle-proof" onclick="toggleProof('proof-4', this)">แสดง/ซ่อนวิธีพิสูจน์อย่างละเอียด</button>
-              </div>
-              <div class="quiz-feedback" id="fb-q4"></div>
+              <div class="answer-feedback" id="fb-q4"></div>
             </div>
 
-            <div class="proof-solution" id="proof-4">
-              <span class="step-label">วิธีทำอย่างละเอียด</span>
+            <div class="proof-solution hidden" id="proof-4">
+              <span class="step-label">เฉลยวิธีทำอย่างละเอียด</span>
               <ol class="step-list">
                 <li>
                   <strong>การนิยามลำดับช่วย $F(N)$ และการคำนวณปริพันธ์เปรียบเทียบ:</strong>
@@ -1240,32 +1202,19 @@
               $$\sum_{n=1}^{\infty} \frac{\sigma_a(n)\sigma_b(n)}{n^s} = \frac{\zeta(s)\zeta(s-a)\zeta(s-b)\zeta(s-a-b)}{\zeta(2s-a-b)}$$
             </div>
 
-            <!-- ส่วนโต้ตอบตรวจคำตอบ ข้อ 5 -->
-            <div class="quiz-panel" data-quiz="q5">
-              <div class="quiz-question">ทดสอบความเข้าใจข้อที่ 5: ตัวหาร $\zeta(2s - a - b)$ ทางด้านขวาของเอกลักษณ์ เกิดจากตัวประกอบใดในผลคูณของออยเลอร์?</div>
-              <div class="quiz-options">
-                <label class="quiz-option">
-                  <input type="radio" name="q5" value="a" />
-                  <span>เกิดจากพจน์ตัวเศษ $(1 - xyz^2) = (1 - p^{-(2s-a-b)})$ เมื่อคูณรวมทุกจำนวนเฉพาะ $p$</span>
-                </label>
-                <label class="quiz-option">
-                  <input type="radio" name="q5" value="b" />
-                  <span>เกิดจากตัวประกอบ $(1 - z)^{-1}$ เมื่อ $z = p^{-s}$</span>
-                </label>
-                <label class="quiz-option">
-                  <input type="radio" name="q5" value="c" />
-                  <span>เกิดจากตัวประกอบ $(1 - xyz)^{-1}$ เมื่อ $x = p^a, y = p^b, z = p^{-s}$</span>
-                </label>
+            <div class="answer-panel">
+              <div class="answer-question">คำถามข้อที่ 5: ตัวส่วนของผลลัพธ์ทางด้านขวาคือฟังก์ชันซีตาที่มีอาร์กิวเมนต์เป็นเท่าใด? (เติมในช่องว่างของ $\zeta(\text{...})$)</div>
+              <div class="answer-hint">พิมพ์คำตอบในรูปตัวแปร เช่น 2s-a-b</div>
+              <div class="answer-input-row">
+                <input type="text" class="answer-input" id="ans-q5" placeholder="พิมพ์คำตอบที่นี่..." />
+                <button type="button" class="btn-check" onclick="checkTextAnswer('q5')">ตรวจคำตอบ</button>
+                <button type="button" class="btn-toggle-proof" onclick="toggleProof('proof-5')">แสดง/ซ่อนเฉลยละเอียด</button>
               </div>
-              <div class="quiz-actions">
-                <button type="button" class="btn-check" onclick="checkQuiz('q5', 'a', 'ถูกต้อง! เพราะ xyz² = p^a · p^b · p^(-2s) = p^(-(2s-a-b)) ดังนั้น ∏_p (1 - xyz²) = 1 / ζ(2s - a - b)', 'ยังไม่ถูก: ลองแทน x = p^a, y = p^b และ z = p^(-s) ลงในพจน์ตัวเศษ (1 - xyz²) ดูนะคะ')">ตรวจคำตอบ</button>
-                <button type="button" class="btn-toggle-proof" onclick="toggleProof('proof-5', this)">แสดง/ซ่อนวิธีพิสูจน์อย่างละเอียด</button>
-              </div>
-              <div class="quiz-feedback" id="fb-q5"></div>
+              <div class="answer-feedback" id="fb-q5"></div>
             </div>
 
-            <div class="proof-solution" id="proof-5">
-              <span class="step-label">วิธีทำอย่างละเอียด</span>
+            <div class="proof-solution hidden" id="proof-5">
+              <span class="step-label">เฉลยวิธีทำอย่างละเอียด</span>
               <ol class="step-list">
                 <li>
                   <strong>การแสดงความเป็นฟังก์ชันแบบ Multiplicative และการกระจายผลคูณออยเลอร์:</strong>
@@ -1381,24 +1330,76 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function checkQuiz(questionName, correctValue, correctMsg, wrongMsg) {
-      const selected = document.querySelector(`input[name="${questionName}"]:checked`);
-      const fb = document.getElementById(`fb-${questionName}`);
-      if (!selected) {
-        fb.className = 'quiz-feedback warn';
-        fb.textContent = 'กรุณาเลือกคำตอบก่อนกดปุ่มตรวจคำตอบค่ะ';
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/²/g, '^2')
+        .replace(/π/g, 'pi')
+        .replace(/γ/g, 'gamma')
+        .replace(/[()]/g, '')
+        .replace(/−/g, '-');
+    }
+
+    const answerConfig = {
+      q1: {
+        accepted: ['ลู่ออก', 'diverges', 'diverge', 'infinity', '∞'],
+        correctMsg: 'ถูกต้อง! อนุกรมผลรวมส่วนกลับของจำนวนเฉพาะ ∑ 1/p ลู่ออกสู่อนันต์ (กดปุ่มแสดงเฉลยละเอียดเพื่อดูทุกขั้นตอนได้ค่ะ)',
+        wrongMsg: 'ยังไม่ถูกต้อง ลองทบทวนพฤติกรรมของ ln ζ(s) เมื่อ s → 1⁺ หรือกดปุ่ม "แสดง/ซ่อนเฉลยละเอียด" เพื่อตรวจวิธีพิสูจน์ค่ะ'
+      },
+      q2: {
+        accepted: ['pi^2/12', 'π^2/12', 'pi²/12', 'π²/12'],
+        correctMsg: 'ถูกต้อง! η(2) = (1 - 1/2)ζ(2) = (1/2)(π²/6) = π²/12',
+        wrongMsg: 'ยังไม่ถูกต้อง ลองแทน s = 2 ลงใน η(s) = (1 - 2^(1-s))ζ(s) โดยใช้ ζ(2) = π²/6 ค่ะ (รูปแบบคำตอบ เช่น pi^2/12)'
+      },
+      q3: {
+        accepted: ['n', 'c=n'],
+        correctMsg: 'ถูกต้อง! เมื่อ c = n จะทำให้ n/c = 1 และ ∑_{t|1} μ(t) = μ(1) = 1 เหลือเพียงพจน์ f(n)',
+        wrongMsg: 'ยังไม่ถูกต้อง ลองสังเกตจากสมการ (1.1.5) ว่าผลรวมของ μ(t) จะเท่ากับ 1 เมื่อ n/c = 1 นั่นคือ c ต้องเท่ากับตัวแปรใด'
+      },
+      q4: {
+        accepted: [
+          'gammaln2-1/2ln2^2',
+          'gammaln2-ln2^2/2',
+          'gamma*ln2-1/2*ln2^2',
+          'gamma*ln2-0.5*ln2^2',
+          'gammaln2-0.5ln2^2'
+        ],
+        correctMsg: 'ถูกต้อง! η′(1) = γ ln 2 - (1/2)(ln 2)²',
+        wrongMsg: 'ยังไม่ถูกต้อง ลองตรวจเครื่องหมายและสัมประสิทธิ์หน้า (ln 2)² จากการกระจาย (ln N + ln 2)²/2 ค่ะ (รูปแบบคำตอบ เช่น gamma ln 2 - 1/2 (ln 2)^2)'
+      },
+      q5: {
+        accepted: ['2s-a-b', 'zeta2s-a-b'],
+        correctMsg: 'ถูกต้อง! ตัวส่วนคือ ζ(2s - a - b) ซึ่งเกิดจากผลคูณ ∏_p (1 - xyz²)',
+        wrongMsg: 'ยังไม่ถูกต้อง ลองแทน x = p^a, y = p^b และ z = p^(-s) ลงใน xyz² ค่ะ (รูปแบบคำตอบ เช่น 2s-a-b)'
+      }
+    };
+
+    function checkTextAnswer(qid) {
+      const input = document.getElementById(`ans-${qid}`);
+      const fb = document.getElementById(`fb-${qid}`);
+      const raw = input.value.trim();
+
+      if (!raw) {
+        fb.className = 'answer-feedback warn';
+        fb.textContent = 'กรุณาพิมพ์คำตอบก่อนกดปุ่มตรวจคำตอบค่ะ';
         return;
       }
-      if (selected.value === correctValue) {
-        fb.className = 'quiz-feedback correct';
-        fb.textContent = correctMsg;
+
+      const norm = normalizeText(raw);
+      const cfg = answerConfig[qid];
+      const isCorrect = cfg.accepted.some((ans) => normalizeText(ans) === norm);
+
+      if (isCorrect) {
+        fb.className = 'answer-feedback correct';
+        fb.textContent = cfg.correctMsg;
       } else {
-        fb.className = 'quiz-feedback wrong';
-        fb.textContent = wrongMsg;
+        fb.className = 'answer-feedback wrong';
+        fb.textContent = cfg.wrongMsg;
       }
     }
 
-    function toggleProof(proofId, btn) {
+    function toggleProof(proofId) {
       const el = document.getElementById(proofId);
       el.classList.toggle('hidden');
       if (window.MathJax && window.MathJax.typesetPromise) {
@@ -1418,3 +1419,5 @@
   </script>
 </body>
 </html>
+
+```
